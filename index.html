@@ -16,14 +16,21 @@
 </script>
 <title>KORVANA — The Rail · Premium Clothing</title>
 <meta name="description" content="KORVANA premium clothing. Take a piece down from The Rail, add it to your bag, and shop the looks worn by our models.">
-<link rel="preload" as="image" href="assets/9c4dc4648480.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/5bdb1c3991f5.webp" fetchpriority="high"
+  imagesrcset="assets/bec0cea669cb.webp 360w, assets/5bdb1c3991f5.webp 480w, assets/9c4dc4648480.webp 638w"
+  imagesizes="(max-width:900px) 47vw, (max-width:1500px) 19vw, 285px">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Font stylesheet loads async (display=swap): first paint uses the system
+     fallback in the stack below, Archivo swaps in without blocking render.
+     All layout CSS is already inline in this document. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap"
+  onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   color-scheme:light;
-  --bg:#f4f1ec; --bg2:#ede8e0; --ink:#16130f; --muted:#7d766b; --line:#d9d3c8;
+  --bg:#f4f1ec; --bg2:#ede8e0; --ink:#16130f; --muted:#655d51; --line:#d9d3c8;
   --red:#b01e24; --wood:#b08a5a; --hdr:58px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -34,6 +41,7 @@ body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(-
   -webkit-text-size-adjust:100%;text-size-adjust:100%}
 img{user-select:none;-webkit-user-drag:none;display:block}
 button{font-family:inherit;cursor:pointer;color:inherit}
+::placeholder{color:var(--muted);opacity:1}
 .micro{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 
 /* ---------- header ---------- */
@@ -41,17 +49,17 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
   padding:0 clamp(18px,3.5vw,44px);background:rgba(244,241,236,.86);backdrop-filter:blur(12px)}
 .logo{font-size:17px;font-weight:800;letter-spacing:.14em;flex:0 0 auto}
 .hdr-nav{display:flex;gap:26px;margin-left:44px}
-.hdr-nav a{color:var(--ink);text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.72;transition:.2s}
-.hdr-nav a:hover{opacity:1;color:var(--red)}
-.hdr-right{margin-left:auto;display:flex;align-items:center;gap:22px;flex:0 1 auto;min-width:0}
-.bagbtn{display:flex;align-items:center;gap:8px;background:none;border:0;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:8px 2px;flex:0 0 auto}
+.hdr-nav a{color:#4c463d;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;transition:.2s;display:inline-flex;align-items:center;min-height:48px;padding:0 4px}
+.hdr-nav a:hover{color:var(--red)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex:0 1 auto;min-width:0}
+.bagbtn{display:flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:0 14px;min-height:48px;flex:0 0 auto}
 .bagcount{background:var(--red);color:#fff;min-width:19px;height:19px;display:grid;place-items:center;flex:0 0 auto;
   font-size:11px;font-weight:800;padding:0 4px}
 .bagbtn.bump{animation:bump .5s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes bump{35%{transform:scale(1.22) rotate(-3deg)}65%{transform:scale(.94)}}
-.burger{background:none;border:0;width:26px;height:18px;position:relative}
-.burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--ink)}
-.burger::before{top:3px}.burger::after{bottom:3px}
+.burger{background:none;border:0;width:48px;height:48px;position:relative;flex:0 0 auto}
+.burger::before,.burger::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:var(--ink)}
+.burger::before{top:18px}.burger::after{bottom:18px}
 
 /* ---------- SCENE 1 · THE RAIL ---------- */
 .rail-sec{position:relative;height:100svh;min-height:640px;overflow:hidden;padding-top:calc(var(--hdr) + 14px)}
@@ -74,12 +82,12 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .g-item.tag-on .g-tag{opacity:1;transform:translate(-50%,0)}
 .cursor-label{position:fixed;left:0;top:0;z-index:65;pointer-events:none;background:var(--ink);color:#fff;
   border-radius:999px;padding:9px 16px;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
-  white-space:nowrap;opacity:0;transform:translate(-50%,-160%) scale(.85);transition:opacity .22s ease}
+  white-space:nowrap;opacity:0;will-change:transform;transition:opacity .22s ease}
 .cursor-label.show{opacity:1}
 .rail-progress{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(24px,5svh,50px);width:min(300px,34vw);height:2px;background:var(--line);transition:opacity .6s ease}
-.rail-progress i{display:block;height:100%;width:12%;background:var(--ink)}
+.rail-progress i{display:block;height:100%;width:100%;background:var(--ink);transform:scaleX(.12);transform-origin:0 50%}
 .rail-arrows{position:absolute;right:clamp(18px,3.5vw,44px);bottom:calc(clamp(24px,5svh,50px) + 52px);display:flex;gap:8px;transition:opacity .6s ease;z-index:5}
-.rail-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:rgba(244,241,236,.8);font-size:16px;transition:.2s}
+.rail-arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:rgba(244,241,236,.8);font-size:16px;transition:.2s}
 .rail-arrows button:hover{background:var(--ink);color:#fff}
 .rail-sec.detail-open .rail-progress,.rail-sec.detail-open .rail-arrows{opacity:0;pointer-events:none}
 .rail-hint{position:absolute;right:clamp(18px,3.5vw,44px);bottom:clamp(24px,5svh,50px);text-align:right;
@@ -92,8 +100,8 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .detail{position:absolute;inset:0;z-index:20;padding-top:var(--hdr);display:grid;
   grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .detail.open{opacity:1;visibility:visible;transition:opacity .45s ease}
-.hang-back{position:absolute;top:calc(var(--hdr) + 16px);right:clamp(18px,3.5vw,44px);z-index:5;
-  background:none;border:0;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:8px 0}
+.hang-back{position:absolute;top:calc(var(--hdr) + 10px);right:clamp(18px,3.5vw,44px);z-index:5;
+  background:rgba(251,249,245,.92);border:1.5px solid var(--ink);border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;gap:8px}
 .hang-back:hover{color:var(--red)}
 .detail-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
 .detail-piece{position:relative;text-align:center;cursor:grab;touch-action:pan-y;perspective:1100px}
@@ -120,17 +128,17 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .detail-panel .colour span{color:var(--muted);margin-left:14px}
 .size-label{font-size:9.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-bottom:8px}
 .sizes{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
-.sizes button{min-width:44px;padding:9px 10px;background:transparent;border:1px solid var(--line);
+.sizes button{min-width:48px;min-height:48px;padding:9px 10px;background:transparent;border:1px solid var(--line);
   font-size:11.5px;font-weight:700;transition:.18s}
 .sizes button:hover{border-color:var(--ink)}
 .sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .detail-actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn-add{background:var(--ink);color:#fff;border:0;padding:16px 34px;font-size:11px;font-weight:800;
+.btn-add{background:var(--ink);color:#fff;border:0;padding:16px 34px;min-height:52px;font-size:11px;font-weight:800;
   letter-spacing:.22em;text-transform:uppercase;transition:background .25s,transform .15s;min-width:196px}
 .btn-add:hover:not(:disabled){transform:translateY(-1px)}
 .btn-add.adding,.btn-add.added{background:var(--red)}
 .btn-add:disabled{cursor:wait}
-.btn-back{background:transparent;border:1px solid var(--ink);padding:16px 26px;font-size:11px;font-weight:800;
+.btn-back{background:transparent;border:1px solid var(--ink);padding:16px 26px;min-height:52px;font-size:11px;font-weight:800;
   letter-spacing:.22em;text-transform:uppercase;transition:.2s}
 .btn-back:hover{background:var(--ink);color:#fff}
 .detail-hint{margin-top:16px;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.9;color:var(--muted)}
@@ -162,9 +170,9 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .drag-pill{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;pointer-events:none;
   background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;max-width:calc(100vw - 24px);text-align:center;
   font-size:9.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
-.model-dots{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);z-index:30;display:flex;gap:7px}
-.model-dots button{width:26px;height:4px;border:0;background:#cfc7b8;padding:0;transition:.25s}
-.model-dots button.on{background:var(--ink)}
+.model-dots{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);z-index:30;display:flex;gap:0}
+.model-dots button{width:48px;height:48px;border:0;background:none;padding:0;position:relative}.model-dots button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:4px;border-radius:999px;background:#cfc7b8;transition:.25s}
+.model-dots button.on::after{background:var(--ink)}
 
 .look-panel{min-width:0;overflow:hidden;padding:clamp(26px,4svh,48px) clamp(20px,3.2vw,48px) clamp(26px,4svh,44px);
   display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
@@ -187,15 +195,15 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .look-col h3{font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-top:14px;min-height:34px}
 .look-col .d{font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px;min-height:50px}
 .look-col .p{font-size:13px;font-weight:700;margin-top:6px}
-.look-sizes{display:flex;gap:4px;margin:10px 0 12px;flex-wrap:wrap}
-.look-sizes button{flex:1 1 0;min-width:0;padding:6px 5px;background:transparent;border:1px solid var(--line);font-size:10.5px;font-weight:700;transition:.15s}
+.look-sizes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 12px}
+.look-sizes button{min-width:0;min-height:48px;padding:6px 5px;background:transparent;border:1px solid var(--line);font-size:10.5px;font-weight:700;transition:.15s}
 .look-sizes button:hover{border-color:var(--ink)}
 .look-sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.look-add{margin-top:auto;background:var(--ink);color:#fff;border:0;padding:13px 8px;width:100%;
+.look-add{margin-top:auto;background:var(--ink);color:#fff;border:0;padding:15px 8px;min-height:48px;width:100%;
   font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;transition:background .25s}
 .look-add.adding,.look-add.added{background:var(--red)}
 .look-add:disabled{cursor:wait}
-.complete{margin-top:18px;background:var(--ink);color:#fff;border:0;width:100%;padding:17px 20px;
+.complete{margin-top:18px;min-height:56px;background:var(--ink);color:#fff;border:0;width:100%;padding:17px 20px;
   display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
   font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;transition:background .25s}
 .complete:hover:not(:disabled){background:#2a251e}
@@ -236,7 +244,7 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.25,.9,.3,1)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
 .drawer-head h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
-.drawer-head .x{background:none;border:1px solid var(--line);width:38px;height:38px;border-radius:50%;font-size:15px}
+.drawer-head .x{background:#fff;border:1.5px solid var(--ink);min-height:48px;padding:0 18px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
 .bag-items{flex:1;overflow-y:auto;padding:18px 24px;display:flex;flex-direction:column;gap:16px}
 .bag-empty{text-align:center;color:var(--muted);padding:56px 8px;line-height:1.75;font-size:14px}
 .bag-empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:6px}
@@ -245,17 +253,22 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .bitem .th img{max-height:100%;max-width:100%;object-fit:contain}
 .bitem .n{font-weight:700;font-size:14px}
 .bitem .s{color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
-.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
-.qty button{width:27px;height:27px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:800}
+.qty{display:flex;align-items:center;gap:2px;margin-top:2px}
+.qty button{width:48px;height:48px;border:0;background:none;font-weight:800;position:relative;z-index:0}.qty button::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid var(--line);background:#fff;z-index:-1}
 .bitem .right{margin-left:auto;text-align:right}
 .bitem .lp{font-weight:700}
-.bitem .rm{background:none;border:0;color:var(--muted);font-size:12px;font-weight:700;text-decoration:underline;margin-top:8px}
+.bitem .rm{background:none;border:0;color:var(--muted);font-size:12px;font-weight:700;text-decoration:underline;min-height:48px;padding:0 4px;display:inline-flex;align-items:center}
 .drawer-foot{border-top:1px solid var(--line);padding:20px 24px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .subtotal{display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:6px}
 .drawer-foot .note{color:var(--muted);font-size:12px;margin-bottom:15px}
-.checkout{width:100%;background:var(--ink);color:#fff;border:0;padding:16px;
+.checkout{width:100%;background:var(--ink);color:#fff;border:0;padding:16px;min-height:56px;
   font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.checkout:disabled{background:#c9c0ae;cursor:not-allowed}
+.checkout:disabled{background:#7a7263;cursor:not-allowed}
+.continue-btn{width:100%;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--r-md,14px);
+  padding:15px;min-height:54px;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:10px}
+.continue-btn:hover{background:var(--bg2)}
+.bag-empty .continue-btn{max-width:320px;margin:22px auto 0}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,90px);z-index:99;background:var(--ink);color:#fff;border-radius:999px;
   padding:12px 22px;font-size:13px;font-weight:700;transition:transform .4s cubic-bezier(.2,.9,.3,1.2);
@@ -268,7 +281,7 @@ footer .logo{color:var(--ink)}
 
 /* ---------- commerce logic UI (variants, filters, quick view, checkout) ---------- */
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.icon-btn{background:none;border:0;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:8px 2px}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:0;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:0 6px;min-height:48px}
 .icon-btn:hover{color:var(--red)}
 .menu-overlay{position:fixed;inset:0;z-index:94;background:rgba(244,241,236,.97);backdrop-filter:blur(10px);
   display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,6vw,90px);
@@ -277,39 +290,39 @@ footer .logo{color:var(--ink)}
 .menu-overlay a{color:var(--ink);text-decoration:none;font-size:clamp(38px,6vw,64px);font-weight:700;
   letter-spacing:-.035em;line-height:1.22;width:max-content;max-width:100%}
 .menu-overlay a:hover{color:var(--red)}
-.menu-close{position:absolute;top:14px;right:clamp(18px,3.5vw,44px);width:44px;height:44px;border-radius:50%;
-  border:1px solid var(--line);background:#fff;font-size:16px}
+.menu-close{position:absolute;top:14px;right:clamp(18px,3.5vw,44px);min-height:48px;padding:0 18px;border-radius:999px;
+  border:1.5px solid var(--ink);background:#fff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
 .shop-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .shop-toolbar .search{flex:1 1 230px;display:flex;align-items:center;gap:9px;background:#fbf9f5;
-  border:1px solid var(--line);padding:0 15px}
+  border:1px solid var(--line);padding:0 15px;min-height:52px}
 .shop-toolbar .search span{color:var(--muted);font-weight:800}
 .shop-toolbar input[type=search]{flex:1;border:0;background:none;padding:14px 0;font:inherit;font-size:14px;min-width:0}
 .shop-toolbar input[type=search]:focus{outline:none}
-.shop-toolbar select{max-width:100%;min-width:0;border:1px solid var(--line);background:#fbf9f5;padding:13px 12px;font:inherit;
+.shop-toolbar select{max-width:100%;min-width:0;border:1px solid var(--line);background:#fbf9f5;padding:13px 12px;min-height:52px;font:inherit;
   font-size:12px;font-weight:700;cursor:pointer}
 .results-count{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-left:auto}
 .empty-state{border:1px dashed var(--line);padding:64px 24px;text-align:center;color:var(--muted)}
 .empty-state b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
-.empty-state button{margin-top:20px;background:var(--ink);color:#fff;border:0;padding:14px 28px;
+.empty-state button{margin-top:20px;background:var(--ink);color:#fff;border:0;padding:14px 28px;min-height:52px;
   font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.swatches{display:flex;gap:9px;align-items:center;margin:4px 0 16px}
-.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);
-  padding:0;transition:.18s}
-.swatch:hover{transform:scale(1.12)}
-.swatch.on{box-shadow:0 0 0 2px var(--ink)}
+.swatches{display:flex;gap:2px;align-items:center;margin:4px 0 16px}
+.swatch{width:48px;height:48px;border:0;background:none;padding:0;display:grid;place-items:center}
+.swatch i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:.18s}
+.swatch:hover i{transform:scale(1.12)}
+.swatch.on i{box-shadow:0 0 0 2px var(--ink)}
 .swatch-name{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-left:4px}
 .stock-line{font-size:11.5px;font-weight:700;margin:-6px 0 16px;color:#3f6b3a}
 .stock-line.low{color:var(--red)}
 .stock-line.out{color:var(--red)}
 .sku{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:12px}
-.qty-stepper{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--line);padding:7px 12px;margin-bottom:20px}
-.qty-stepper button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:800}
+.qty-stepper{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);padding:0 6px;margin-bottom:20px}
+.qty-stepper button{width:48px;height:48px;border:0;background:none;font-weight:800;position:relative;z-index:0}.qty-stepper button::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid var(--line);background:#fff;z-index:-1}
 .qty-stepper b{min-width:18px;text-align:center}
 .qty-row{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.wish-btn{background:none;border:1px solid var(--line);width:46px;height:46px;border-radius:50%;font-size:18px;transition:.2s}
+.wish-btn{background:none;border:1px solid var(--line);width:48px;height:48px;border-radius:50%;font-size:18px;transition:.2s}
 .wish-btn.on{color:var(--red);border-color:var(--red)}
 .size-guide{margin-top:16px}
-.size-guide summary{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.size-guide summary{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;min-height:48px;display:flex;align-items:center}
 .size-guide table{border-collapse:collapse;margin-top:12px;font-size:12px}
 .size-guide td,.size-guide th{border:1px solid var(--line);padding:7px 12px;text-align:left}
 .sizes button:disabled,.look-sizes button:disabled,.card-sizes button:disabled{
@@ -317,7 +330,7 @@ footer .logo{color:var(--ink)}
 .card-dots{display:flex;gap:6px;margin-top:10px}
 .card-dots i{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
 .qv-btn{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(251,249,245,.92);border:1px solid var(--line);
-  border-radius:999px;padding:9px 15px;font-size:8.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;transition:.2s}
+  border-radius:999px;padding:0 18px;min-height:48px;font-size:8.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;transition:.2s}
 .qv-btn:hover{background:var(--ink);color:#fff}
 .modal{position:fixed;inset:0;z-index:97;display:grid;place-items:center;padding:18px;
   opacity:0;visibility:hidden;transition:.3s ease}
@@ -333,8 +346,8 @@ footer .logo{color:var(--ink)}
 .modal-img{max-height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(50,40,25,.18))}
 .modal-body{padding:clamp(24px,3.5vw,42px)}
 .modal-body h3{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0}
-.modal-close{position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;border-radius:50%;
-  border:1px solid var(--line);background:#fff;font-size:15px}
+.modal-close{position:absolute;top:12px;right:12px;z-index:4;min-height:48px;padding:0 18px;border-radius:999px;
+  border:1.5px solid var(--ink);background:#fff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
 .checkout-view{display:none;flex:1;overflow-y:auto;padding:20px 24px}
 .drawer.checking .bag-items,.drawer.checking .drawer-foot{display:none}
 .drawer.checking .checkout-view{display:block}
@@ -344,23 +357,24 @@ footer .logo{color:var(--ink)}
   letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;margin-bottom:14px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
-.field input,.field textarea{width:100%;border:1px solid var(--line);background:#fff;padding:12px 13px;font:inherit;font-size:14px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);background:#fff;padding:12px 13px;font:inherit;font-size:14px;min-height:52px}
 .radio-row{display:flex;gap:9px;flex-wrap:wrap}
-.radio-row label{flex:1 1 140px;border:1px solid var(--line);background:#fff;padding:12px;cursor:pointer;font-size:13px;font-weight:600}
+.radio-row label{flex:1 1 140px;border:1px solid var(--line);background:#fff;padding:14px 12px;min-height:52px;cursor:pointer;font-size:13px;font-weight:600}
 .radio-row label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .radio-row small{display:block;color:var(--muted);margin-top:3px;font-weight:600}
+.radio-row input{width:20px;height:20px;vertical-align:-4px;margin-right:8px;accent-color:var(--ink)}
 .sum-rows{border-top:1px solid var(--line);margin-top:6px}
 .sum-rows div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .sum-rows .grand{font-weight:800;font-size:16px}
-.place-order{width:100%;background:var(--red);color:#fff;border:0;padding:16px;margin-top:18px;
+.place-order{width:100%;background:var(--red);color:#fff;border:0;padding:16px;min-height:56px;margin-top:18px;
   font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.back-link{background:none;border:0;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 0}
+.back-link{background:#fff;border:1.5px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:0 20px;min-height:52px;display:inline-flex;align-items:center;gap:9px}
 .back-link:hover{color:var(--red)}
 .demo-confirm{border:1px solid var(--red);background:#fdf3f3;padding:18px;margin-top:18px;font-size:13.5px;line-height:1.65}
 .demo-confirm b{display:block;font-size:16px;margin-bottom:6px}
 .newsletter{display:flex;gap:0;max-width:420px;margin-top:14px}
-.newsletter input{flex:1;border:1px solid var(--line);background:#fbf9f5;padding:13px 14px;font:inherit;font-size:13.5px;min-width:0}
-.newsletter button{background:var(--ink);color:#fff;border:0;padding:13px 20px;
+.newsletter input{flex:1;border:1px solid var(--line);background:#fbf9f5;padding:13px 14px;min-height:52px;font:inherit;font-size:13.5px;min-width:0}
+.newsletter button{background:var(--ink);color:#fff;border:0;padding:13px 20px;min-height:52px;
   font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
 .news-msg{font-size:12px;margin-top:9px;color:var(--muted);max-width:420px;line-height:1.6}
 @media (max-width:900px){
@@ -382,7 +396,7 @@ footer .logo{color:var(--ink)}
 .sec-head h2{font-size:clamp(42px,5.6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:.98;margin-top:10px}
 .sec-head p{color:var(--muted);font-size:14.5px;line-height:1.7;max-width:380px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
-.chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:11px 20px;
+.chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 20px;min-height:48px;
   font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;transition:.2s}
 .chips button:hover{border-color:var(--ink)}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -415,10 +429,10 @@ footer .logo{color:var(--ink)}
 .card-line{font-size:12px;line-height:1.55;color:var(--muted);min-height:37px}
 .card-price{font-size:15px;font-weight:800;margin:10px 0 12px}
 .card-sizes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
-.card-sizes button{flex:1 1 0;min-width:0;padding:7px 6px;background:transparent;border:1px solid var(--line);font-size:10.5px;font-weight:700;transition:.15s}
+.card-sizes button{flex:1 1 0;min-width:0;min-height:48px;padding:7px 6px;background:transparent;border:1px solid var(--line);font-size:10.5px;font-weight:700;transition:.15s}
 .card-sizes button:hover{border-color:var(--ink)}
 .card-sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.card-add{margin-top:auto;background:var(--ink);color:#fff;border:0;width:100%;padding:15px 10px;
+.card-add{margin-top:auto;background:var(--ink);color:#fff;border:0;width:100%;padding:15px 10px;min-height:48px;
   font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;transition:background .25s,transform .15s}
 .card-add:hover:not(:disabled){transform:translateY(-1px)}
 .card-add.adding,.card-add.added{background:var(--red)}
@@ -426,14 +440,14 @@ footer .logo{color:var(--ink)}
 
 .editorial{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center;
   background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.editorial .ed-img{width:100%;height:min(72svh,640px);object-fit:cover}
+.editorial .ed-img{width:min(100%,620px);height:auto;aspect-ratio:1400/1750;object-fit:contain;background:#f3efe7;margin:0 auto}
 .editorial .micro{color:var(--red)}
 .editorial h2{font-size:clamp(38px,4.6vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.0;margin:12px 0 18px}
 .editorial p{color:#4c463d;font-size:15px;line-height:1.75;max-width:480px}
 .ed-stats{display:flex;gap:clamp(22px,3vw,44px);margin:32px 0;flex-wrap:wrap}
 .ed-stats b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em}
 .ed-stats span{font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.btn-dark{display:inline-block;background:var(--ink);color:#fff;border:0;padding:16px 32px;text-decoration:none;
+.btn-dark{display:inline-flex;align-items:center;min-height:52px;background:var(--ink);color:#fff;border:0;padding:16px 32px;text-decoration:none;
   font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;transition:.2s}
 .btn-dark:hover{background:var(--red)}
 .cat-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
@@ -468,7 +482,7 @@ footer .logo{color:var(--ink)}
 .studio-rows b{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding-top:2px}
 footer .foot-cols{display:flex;gap:clamp(30px,5vw,80px);flex-wrap:wrap}
 footer .foot-cols b{display:block;color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
-footer a{color:var(--muted);text-decoration:none;display:block}
+footer a{color:var(--muted);text-decoration:none;display:flex;align-items:center;min-height:48px;padding:6px 0}
 footer a:hover{color:var(--red)}
 .reveal.in{animation:revealUp .85s cubic-bezier(.22,1,.36,1) both}
 @keyframes revealUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
@@ -493,28 +507,35 @@ footer a:hover{color:var(--red)}
 /* ---------- mobile ---------- */
 @media (max-width:900px){
   .hdr-nav{display:none}
+  header{padding:0 14px}
+  .logo{font-size:15px;letter-spacing:.1em}
+  .hdr-right{gap:6px}
+  .icon-btn{font-size:10px;letter-spacing:.12em;padding:0 2px;gap:5px}
+  .bagbtn{font-size:10px;letter-spacing:.12em;padding:0 10px;gap:6px}
+  .burger{width:44px}
   .rail-sec{min-height:620px}
   .g-item{flex:0 0 47vw}
   .g-item .g-img{height:47svh}
   .rail-hint{bottom:40px;right:18px;text-align:right;font-size:8.5px}
   .rail-progress{bottom:40px;left:18px;transform:none;width:34vw}
   .rail-arrows{bottom:118px;right:18px}
-  .rail-arrows button{width:40px;height:40px}
+  .rail-arrows button{width:48px;height:48px}
   .cursor-label{display:none}
   .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card-img-wrap{height:190px}
+  .card-sizes{display:grid;grid-template-columns:1fr 1fr}
   .card-line{display:none}
   .card-body{padding:14px}
   .card-body h3{font-size:14.5px}
   .editorial,.studio{grid-template-columns:1fr}
-  .editorial .ed-img{height:44svh}
+  .editorial .ed-img{width:100%;height:auto}
   .cat-tiles{grid-template-columns:1fr}
   .cat-tile{min-height:300px}
   .lookbook{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lb-card img{height:230px}
   .services{grid-template-columns:repeat(2,minmax(0,1fr))}
   .service{border-top:1px solid var(--line)}
-  .model-arrow{width:42px;height:42px}
+  .model-arrow{width:48px;height:48px}
   .model-arrow.prev{left:8px}.model-arrow.next{right:8px}
   .detail{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow-y:auto;padding-bottom:34px}
   .detail-stage{padding-top:34px}
@@ -530,7 +551,7 @@ footer a:hover{color:var(--red)}
   .look-garment-wrap{height:138px}
   .look-col h3{font-size:11.5px;min-height:30px}
   .look-col .d{display:none}
-  .look-sizes button{min-width:0;padding:5px 3px;font-size:9.5px}
+  .look-sizes button{min-width:0;min-height:48px;padding:5px 3px;font-size:10.5px}
   .paper-bag{width:142px}
 }
 /* ---------- in-app browser compact mode (Messenger / Facebook / Instagram) ----------
@@ -540,10 +561,10 @@ footer a:hover{color:var(--red)}
   html.inapp{--hdr:52px}
   html.inapp header{padding:0 14px;background:rgba(244,241,236,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
   html.inapp .logo{font-size:15px;letter-spacing:.1em}
-  html.inapp .hdr-right{gap:13px}
-  html.inapp .icon-btn,html.inapp .bagbtn{font-size:10px;letter-spacing:.14em;padding:8px 0}
-  html.inapp .bagbtn{gap:6px}
-  html.inapp .burger{width:24px;flex:0 0 auto}
+  html.inapp .hdr-right{gap:6px}
+  html.inapp .icon-btn{font-size:10px;letter-spacing:.12em;padding:0 4px;min-height:48px}
+  html.inapp .bagbtn{font-size:10px;letter-spacing:.12em;padding:0 10px;min-height:48px;gap:6px}
+  html.inapp .burger{width:44px;height:48px;flex:0 0 auto}
   html.inapp .menu-overlay{background:rgba(244,241,236,.99);backdrop-filter:none;-webkit-backdrop-filter:none}
   html.inapp .rail-sec{min-height:0;height:100svh}
   html.inapp .g-item{flex-basis:44vw}
@@ -554,20 +575,20 @@ footer a:hover{color:var(--red)}
   html.inapp .rail-arrows{right:14px}
   html.inapp .model-stage{min-height:56svh;height:56svh}
   html.inapp .drag-pill{font-size:8.5px;letter-spacing:.18em;padding:8px 14px;bottom:20px}
-  html.inapp .model-dots{bottom:58px}
+  html.inapp .model-dots{bottom:36px}
   html.inapp .look-panel{padding:24px 14px 30px}
   html.inapp .look-cols{gap:10px}
   html.inapp .look-garment-wrap{height:126px}
   html.inapp .complete{padding:15px 14px;font-size:10px;letter-spacing:.15em}
   html.inapp .section{padding:clamp(44px,8svh,72px) 16px}
   html.inapp .sec-head h2{font-size:clamp(34px,11vw,76px)}
-  html.inapp .chips button{padding:10px 15px;font-size:10px;letter-spacing:.14em}
+  html.inapp .chips button{padding:0 15px;min-height:48px;font-size:10px;letter-spacing:.14em}
   html.inapp .shop-toolbar{gap:8px}
   html.inapp .shop-toolbar .search{flex:1 1 100%}
   html.inapp .shop-toolbar select{flex:1 1 130px;min-width:0}
   html.inapp .shop-grid{gap:12px}
   html.inapp .card-body{padding:13px 12px 15px}
-  html.inapp .card-add{letter-spacing:.15em;padding:14px 6px}
+  html.inapp .card-add{letter-spacing:.15em;padding:14px 6px;min-height:48px}
   html.inapp .detail-panel{padding:16px 18px 0}
   html.inapp .btn-add,html.inapp .btn-back{padding:15px 18px;letter-spacing:.16em}
   /* 16px inputs stop the webview zooming the whole page on focus */
@@ -618,14 +639,14 @@ footer a:hover{color:var(--red)}
     <a href="#shop">Shop</a><a href="#editorial">Editorial</a><a href="#studio">Studio</a>
   </nav>
   <div class="hdr-right">
-    <button class="icon-btn" id="searchBtn" aria-label="Search the collection">Search</button>
-    <button class="bagbtn" id="bagBtn" aria-label="Open shopping bag">Bag <span class="bagcount" id="bagCount">0</span></button>
-    <button class="burger" id="menuBtn" aria-label="Open menu"></button>
+    <button class="icon-btn" id="searchBtn" aria-label="Search the collection"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Search</button>
+    <button class="bagbtn" id="bagBtn" aria-label="Open shopping bag"><svg width="15" height="17" viewBox="0 0 15 17" fill="none" aria-hidden="true"><path d="M1.5 5.5h12l-1 10h-10l-1-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 5.5v-1a2.5 2.5 0 0 1 5 0v1" stroke="currentColor" stroke-width="1.6"/></svg>Bag <span class="bagcount" id="bagCount">0</span></button>
+    <button class="burger" id="menuBtn" aria-label="Open menu" aria-haspopup="true"></button>
   </div>
 </header>
 
 <nav class="menu-overlay" id="menuOverlay" aria-label="Menu" inert>
-  <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+  <button class="menu-close" id="menuClose" aria-label="Close menu">✕ Close</button>
   <a href="#railSec">The Rail</a>
   <a href="#modelsSec">The Looks</a>
   <a href="#shop">Shop the Collection</a>
@@ -634,6 +655,7 @@ footer a:hover{color:var(--red)}
   <a href="#studio">The Studio</a>
 </nav>
 
+<main id="main">
 <!-- SCENE 1 · THE RAIL -->
 <section class="rail-sec" id="railSec" aria-label="The Rail">
   <div class="meta-row">
@@ -653,11 +675,11 @@ footer a:hover{color:var(--red)}
 
   <!-- piece taken down: buying panel -->
   <div class="detail" id="detail" aria-hidden="true">
-    <button class="hang-back" id="hangBack">Hang it back ×</button>
+    <button class="hang-back" id="hangBack">← Hang it back</button>
     <div class="detail-stage">
       <div class="detail-piece" id="detailPiece" title="Drag across to see the other side">
         <span class="hanger detail-hanger" id="detailHanger"></span>
-        <img class="detail-garment" id="detailGarment" alt="" decoding="async">
+        <img class="detail-garment" id="detailGarment" alt="" decoding="async" sizes="(max-width:900px) 64vw, 420px">
         <div class="detail-shadow"></div>
       </div>
     </div>
@@ -728,7 +750,7 @@ footer a:hover{color:var(--red)}
 
 <!-- EDITORIAL -->
 <section class="section editorial" id="editorial" aria-label="Editorial">
-  <img class="ed-img reveal" src="assets/24e24af883ad.webp" width="1400" height="1750" loading="lazy" decoding="async" fetchpriority="low" alt="KORVANA garments laid out flat — coats, knits and tailoring">
+  <img class="ed-img reveal" src="assets/24e24af883ad.webp" srcset="assets/50634048ad48.webp 720w, assets/1642fd557b9c.webp 1080w, assets/24e24af883ad.webp 1400w" sizes="(max-width:900px) 92vw, 620px" width="1400" height="1750" loading="lazy" decoding="async" fetchpriority="low" alt="Four folded KORVANA garments laid out flat — camel trench coat, white shirt, black blazer and indigo jeans, all fully in frame">
   <div class="reveal">
     <div class="micro">The KORVANA idea</div>
     <h2>Clothes you<br>take down,<br>not scroll past.</h2>
@@ -750,15 +772,15 @@ footer a:hover{color:var(--red)}
   </div>
   <div class="cat-tiles">
     <button class="cat-tile reveal" data-shop-filter="Dresses">
-      <img src="assets/6b42b83ee41f.webp" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Model in an evening dress">
+      <img src="assets/6b42b83ee41f.webp" srcset="assets/e034714647e9.webp 480w, assets/798c7887e629.webp 720w, assets/6b42b83ee41f.webp 900w" sizes="(max-width:900px) 92vw, 33vw" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Model in an evening dress">
       <span class="tile-label"><span>Evening</span><b>Dresses</b></span>
     </button>
     <button class="cat-tile reveal" data-shop-filter="Tailoring">
-      <img src="assets/204915ba9cfd.webp" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Model in tailored clothing">
+      <img src="assets/204915ba9cfd.webp" srcset="assets/8b4b2011e85a.webp 480w, assets/38d18d680869.webp 720w, assets/204915ba9cfd.webp 900w" sizes="(max-width:900px) 92vw, 33vw" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Model in tailored clothing">
       <span class="tile-label"><span>Sharp</span><b>Tailoring</b></span>
     </button>
     <button class="cat-tile reveal" data-shop-filter="Knitwear">
-      <img src="assets/88e4fd323ee0.webp" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Model in layered knitwear">
+      <img src="assets/88e4fd323ee0.webp" srcset="assets/febb0518d64b.webp 480w, assets/5533230f6a81.webp 720w, assets/88e4fd323ee0.webp 900w" sizes="(max-width:900px) 92vw, 33vw" width="900" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Model in layered knitwear">
       <span class="tile-label"><span>Soft layers</span><b>Knitwear</b></span>
     </button>
   </div>
@@ -797,6 +819,8 @@ footer a:hover{color:var(--red)}
   </div>
 </section>
 
+</main>
+
 <footer>
   <div><div class="logo">KORVANA</div><div style="margin-top:6px">Premium clothing, taken down from the rail.<br>Autumn–Winter 2026 · Dhaka</div></div>
   <div class="foot-cols">
@@ -819,17 +843,18 @@ footer a:hover{color:var(--red)}
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Shopping bag" inert>
-  <div class="drawer-head"><h3>Your Bag</h3><button class="x" id="drawerClose" aria-label="Close bag">✕</button></div>
+  <div class="drawer-head"><h3>Your Bag</h3><button class="x" id="drawerClose" aria-label="Close bag and keep shopping">✕ Close</button></div>
   <div class="bag-items" id="bagItems"></div>
   <div class="drawer-foot">
     <div class="subtotal"><span>Subtotal</span><span id="subTotal">৳0</span></div>
     <div class="subtotal" style="font-size:13px;font-weight:700;color:var(--muted)"><span>Delivery (standard)</span><span id="deliveryCost">—</span></div>
     <div class="subtotal"><span>Total</span><span id="grandTotal">৳0</span></div>
     <div class="note">Free standard delivery over ৳5,000. Demo storefront — no payment is taken. Your bag is kept in this browser.</div>
-    <button class="checkout" id="checkoutBtn" disabled>Checkout</button>
+    <button class="checkout" id="checkoutBtn" disabled>Checkout →</button>
+    <button class="continue-btn" id="continueBtn">← Continue shopping</button>
   </div>
   <form class="checkout-view" id="checkoutView" novalidate>
-    <button type="button" class="back-link" id="checkoutBack">← Back to bag</button>
+    <button type="button" class="back-link" id="checkoutBack">← Back to your bag</button>
     <h4>Checkout</h4>
     <span class="demo-tag">Demo checkout — no real order or payment</span>
     <div class="field"><label for="coName">Full name</label><input id="coName" autocomplete="name" required placeholder="Your name"></div>
@@ -856,10 +881,10 @@ footer a:hover{color:var(--red)}
 <div class="modal" id="quickView" role="dialog" aria-modal="true" aria-label="Quick view" inert>
   <div class="modal-bg" id="qvBg"></div>
   <div class="modal-card">
-    <button class="modal-close" id="qvClose" aria-label="Close quick view">✕</button>
+    <button class="modal-close" id="qvClose" aria-label="Close quick view">✕ Close</button>
     <div class="modal-stage">
       <span class="hanger modal-hanger" id="qvHanger"></span>
-      <div class="modal-img-wrap"><img class="modal-img" id="qvImg" alt="" decoding="async"></div>
+      <div class="modal-img-wrap"><img class="modal-img" id="qvImg" alt="" decoding="async" sizes="(max-width:900px) 78vw, 400px"></div>
     </div>
     <div class="modal-body" id="qvBody"></div>
   </div>
@@ -881,31 +906,31 @@ var PRODUCTS = [
  {id:"trench", name:"Camel Trench Coat", price:8450, cat:"Coats", colour:"Camel", fabric:"Bonded cotton gabardine",
   line:"Bonded cotton gabardine. Storm flap, belted waist.",
   desc:"A floor-sweeping camel trench with storm flap, horn buttons and a waist belt that ties the whole silhouette together.",
-  imgH:"assets/9c4dc4648480.webp", img:"assets/9c4dc4648480.webp", w:638, h:1250, back:"assets/bbae56b82b93.webp"},
+  imgH:"assets/9c4dc4648480.webp", img:"assets/9c4dc4648480.webp", w:638, h:1250, back:"assets/bbae56b82b93.webp", bw:654},
  {id:"suit", name:"Emerald Tailored Blazer", price:7200, cat:"Tailoring", colour:"Emerald", fabric:"Wool-blend twill",
   line:"Wool-blend twill. Structured shoulder, single button.",
   desc:"Emerald tailoring with presence — a structured blazer cut close through the waist with a clean lapel roll.",
-  imgH:"assets/e81a1fe128aa.webp", img:"assets/e81a1fe128aa.webp", w:806, h:1192, back:"assets/26212dabfd45.webp"},
+  imgH:"assets/e81a1fe128aa.webp", img:"assets/e81a1fe128aa.webp", w:806, h:1192, back:"assets/26212dabfd45.webp", bw:515},
  {id:"shirt", name:"White Oxford Shirt", price:2950, cat:"Shirts", colour:"White", fabric:"Oxford cotton",
   line:"Washed oxford cotton. Mother-of-pearl buttons.",
   desc:"Crisp white oxford cotton, worn open at the collar under tailoring or alone with denim.",
-  imgH:"assets/63ede97b9797.webp", img:"assets/63ede97b9797.webp", w:885, h:1250, back:"assets/e3ccbc3fcceb.webp"},
+  imgH:"assets/63ede97b9797.webp", img:"assets/63ede97b9797.webp", w:885, h:1250, back:"assets/e3ccbc3fcceb.webp", bw:897},
  {id:"blazer", name:"Noir Tailored Blazer", price:7200, cat:"Tailoring", colour:"Noir", fabric:"Wool-blend twill",
   line:"Wool-blend twill. Single-breasted, close waist.",
   desc:"Sharp single-breasted tailoring in deep noir, cut close through the waist with a clean lapel roll.",
-  imgH:"assets/ba793435239d.webp", img:"assets/ba793435239d.webp", w:846, h:1197, back:"assets/3f43bd635501.webp"},
+  imgH:"assets/ba793435239d.webp", img:"assets/ba793435239d.webp", w:846, h:1197, back:"assets/3f43bd635501.webp", bw:810},
  {id:"dress", name:"Scarlet Slip Dress", price:6850, cat:"Dresses", colour:"Scarlet", fabric:"Sand-washed satin",
   line:"Sand-washed satin. Bias cut, draped cowl.",
   desc:"Scarlet satin that pours rather than hangs — cowl neckline, thin straps, bias cut to the ankle.",
-  imgH:"assets/3778807d70d9.webp", img:"assets/3778807d70d9.webp", w:556, h:1250, back:"assets/93bf80e67345.webp"},
+  imgH:"assets/3778807d70d9.webp", img:"assets/3778807d70d9.webp", w:556, h:1250, back:"assets/93bf80e67345.webp", bw:557},
  {id:"knit", name:"Bone Knit Sweater", price:3850, cat:"Knitwear", colour:"Bone", fabric:"Soft-spun wool blend",
   line:"Soft-spun wool blend. Relaxed shoulder.",
   desc:"The layer every coat in the collection was styled over — soft, warm, and cut to sit under tailoring.",
-  imgH:"assets/8956942bb57b.webp", img:"assets/8956942bb57b.webp", w:904, h:1212, back:"assets/a3b2a5118dc0.webp"},
+  imgH:"assets/8956942bb57b.webp", img:"assets/8956942bb57b.webp", w:904, h:1212, back:"assets/a3b2a5118dc0.webp", bw:596},
  {id:"jeans", name:"Indigo Slim Jeans", price:3450, cat:"Denim", colour:"Indigo", fabric:"Stretch denim",
   line:"Dark indigo denim. Slim leg, clean taper.", sizes:["30","32","34","36"],
   desc:"Dark indigo slim denim with a clean taper — the base under blazers, knits and everything between.",
-  imgH:"assets/f528cfef386d.webp", img:"assets/f528cfef386d.webp", w:506, h:1250, back:"assets/01ade6b771d7.webp"},
+  imgH:"assets/f528cfef386d.webp", img:"assets/f528cfef386d.webp", w:506, h:1250, back:"assets/01ade6b771d7.webp", bw:503},
  {id:"champagne", name:"Champagne Satin Dress", price:6450, cat:"Dresses", colour:"Champagne", fabric:"Sand-washed satin",
   line:"Sand-washed satin. Draped cowl, side slit.",
   desc:"Champagne satin with a draped cowl and side slit, made for candlelight and slow entrances.",
@@ -928,6 +953,19 @@ var PRODUCTS = [
   imgH:"assets/c4d00d28cf4d.webp", img:"assets/c4d00d28cf4d.webp", w:764, h:1150, back:"assets/c4d00d28cf4d.webp"}
 ];
 var byId = {}; PRODUCTS.forEach(function(p){ byId[p.id] = p; });
+/* Responsive image delivery: smaller variants for small screens, the untouched
+   original for large/retina displays — sharpness never drops below the
+   display size (variants are still ~2x the CSS pixels they serve). */
+function imgSrcset(src, w, steps){
+  var out = [];
+  steps.forEach(function(st){
+    if(st < w) out.push(src.replace(/\.webp$/, "-" + st + ".webp") + " " + st + "w");
+  });
+  out.push(src + " " + w + "w");
+  return out.join(", ");
+}
+function prodSrcset(p){ return imgSrcset(p.img, p.w, [360, 480]); }
+function backSrcset(p){ return p.bw ? imgSrcset(p.back, p.bw, [480]) : prodSrcset(p); }
 /* 12 different pieces — one scarlet dress only, no duplicates */
 var RAIL_IDS = ["trench","olive","shirt","dress","suit","waistcoat","blazer","champagne","rollneck","trouser","knit","jeans"];
 
@@ -1023,13 +1061,14 @@ function renderBag(){
   bagCount.textContent = bagQty();
   var wrap = document.getElementById("bagItems"), keys = Object.keys(bag), sub = bagSubtotal();
   if(!keys.length){
-    wrap.innerHTML = '<div class="bag-empty"><b>Your bag is empty</b>Take a piece down from The Rail,<br>or add one from a look.</div>';
+    wrap.innerHTML = '<div class="bag-empty"><b>Your bag is empty</b>Take a piece down from The Rail,<br>or add one from a look.' +
+      '<button class="continue-btn" data-continue="1">← Continue shopping</button></div>';
   } else {
     wrap.innerHTML = keys.map(function(k){
       var v = parseBagKey(k), p = v.p, q = bag[k];
       var stock = stockFor(p, v.colour, v.size);
       var f = colourOf(p, v.colour).filter;
-      return '<div class="bitem"><div class="th"><img src="'+p.img+'" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+p.name+'"'+(f?' style="filter:'+f+'"':'')+'></div>' +
+      return '<div class="bitem"><div class="th"><img src="'+p.img+'" srcset="'+prodSrcset(p)+'" sizes="66px" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+p.name+'"'+(f?' style="filter:'+f+'"':'')+'></div>' +
         '<div><div class="n">'+p.name+'</div><div class="s">'+v.colour+' · Size '+v.size+' · '+taka(p.price)+'</div>' +
         '<div class="s">'+skuFor(p, v.colour, v.size)+(q>=stock?' · max in stock':'')+'</div>' +
         '<div class="qty"><button data-dec="'+k+'" aria-label="Decrease quantity">−</button><b>'+q+'</b>' +
@@ -1042,10 +1081,13 @@ function renderBag(){
   document.getElementById("subTotal").textContent = taka(sub);
   document.getElementById("deliveryCost").textContent = keys.length ? (del ? taka(del) : "Free") : "—";
   document.getElementById("grandTotal").textContent = taka(sub + del);
-  document.getElementById("checkoutBtn").disabled = !keys.length;
+  var coBtn = document.getElementById("checkoutBtn");
+  coBtn.disabled = !keys.length;
+  coBtn.textContent = keys.length ? "Checkout · " + taka(sub + del) + " →" : "Checkout →";
   if(drawer.classList.contains("checking")) renderCheckoutSummary();
 }
 document.getElementById("bagItems").addEventListener("click", function(e){
+  if(e.target.closest("[data-continue]")){ closeBag(); return; }
   var inc=e.target.getAttribute("data-inc"), dec=e.target.getAttribute("data-dec"), rm=e.target.getAttribute("data-rm");
   if(inc){
     var v = parseBagKey(inc);
@@ -1067,6 +1109,7 @@ function closeBag(){
 }
 bagBtn.addEventListener("click", openBag);
 document.getElementById("drawerClose").addEventListener("click", closeBag);
+document.getElementById("continueBtn").addEventListener("click", closeBag);
 scrim.addEventListener("click", closeBag);
 
 /* checkout (demo-labelled, no fake payment success) */
@@ -1138,10 +1181,10 @@ function getPaperBag(){
   if(paperBag) return paperBag;
   paperBag = document.createElement("div");
   paperBag.className = "paper-bag";
-  paperBag.innerHTML = '<img src="assets/7b1e2e1bb0c4.webp" width="480" height="600" decoding="async" alt="">';
+  paperBag.innerHTML = '<img src="assets/7b1e2e1bb0c4.webp" srcset="assets/280d783e736b.webp 360w, assets/7b1e2e1bb0c4.webp 480w" sizes="178px" width="480" height="600" decoding="async" alt="">';
   paperBagFront = document.createElement("div");
   paperBagFront.className = "paper-bag paper-bag-front";
-  paperBagFront.innerHTML = '<img src="assets/b9d01bb7602c.webp" width="480" height="600" decoding="async" alt="">';
+  paperBagFront.innerHTML = '<img src="assets/b9d01bb7602c.webp" srcset="assets/f2ec419370e7.webp 360w, assets/b9d01bb7602c.webp 480w" sizes="178px" width="480" height="600" decoding="async" alt="">';
   document.body.appendChild(paperBag);
   document.body.appendChild(paperBagFront);
   return paperBag;
@@ -1183,6 +1226,8 @@ async function addWithBagSequence(opts){
   if(btn){ btn.disabled = true; btn.classList.add("adding"); btn.textContent = "Adding…"; }
   try{
     var src = opts.sourceImg, r = src.getBoundingClientRect();
+    var anchorRect = (opts.anchorEl || document.body).getBoundingClientRect();
+    var foldSrc = src.currentSrc || p.img;
     /* fold stage = the garment's actual rendered box (object-fit: contain) */
     var cw = r.width, ch = r.height, cLeft = r.left, cTop = r.top;
     if(src.naturalWidth && src.naturalHeight){
@@ -1205,7 +1250,7 @@ async function addWithBagSequence(opts){
     var bands = quarters.map(function(q, i){
       var b = document.createElement("div");
       b.className = "fold-band";
-      b.style.backgroundImage = "url(" + p.img + ")";
+      b.style.backgroundImage = "url(" + foldSrc + ")";
       b.style.backgroundSize = "100% 114%"; b.style.backgroundPosition = "50% 100%";
       b.style.clipPath = "inset(" + q[0] + "% 0% " + q[1] + "% 0%)";
       b.style.zIndex = String(i + 1);
@@ -1223,7 +1268,7 @@ async function addWithBagSequence(opts){
     src.style.visibility = "hidden";
 
     /* small photoreal bag rises low in the anchor — never over the model */
-    var a = (opts.anchorEl || document.body).getBoundingClientRect();
+    var a = anchorRect;   /* measured before the stage was appended */
     var bagEl = getPaperBag();
     var bw = Math.min(178, Math.max(128, window.innerWidth * 0.15));
     var bh = bw * 700 / 560;
@@ -1298,7 +1343,7 @@ async function addWithBagSequence(opts){
       pan.style.transformOrigin = (side === "left" ? "33.333%" : "66.667%") + " 50%";
       var inner = document.createElement("div");
       inner.className = "fold-panel-inner";
-      inner.style.backgroundImage = "url(" + p.img + ")";
+      inner.style.backgroundImage = "url(" + foldSrc + ")";
       inner.style.backgroundSize = "100% 456%";
       pan.appendChild(inner);
       stage.appendChild(pan);
@@ -1418,7 +1463,7 @@ railTrack.innerHTML = '<div class="rail-line" aria-hidden="true"></div>' + RAIL_
   var eagerN = window.innerWidth < 900 ? 3 : 5;
   var load = i === 0 ? ' fetchpriority="high"' : (i < eagerN ? '' : ' loading="lazy" fetchpriority="low"');
   return '<button class="g-item" data-piece="'+id+'" aria-label="Take down '+p.name+', '+taka(p.price)+'">' +
-    '<span class="g-swing"><img class="g-img" src="'+p.imgH+'" width="'+p.w+'" height="'+p.h+'" decoding="async"'+load+' alt="'+p.name+' hanging on the rail"></span>' +
+    '<span class="g-swing"><img class="g-img" src="'+p.imgH+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 47vw, (max-width:1500px) 19vw, 285px" width="'+p.w+'" height="'+p.h+'" decoding="async"'+load+' alt="'+p.name+' hanging on the rail"></span>' +
     '<span class="g-tag">'+p.name+'<em>'+taka(p.price)+'</em></span></button>';
 }).join("");
 
@@ -1430,7 +1475,14 @@ var swing = railItems.map(function(el){
   return {el:el, inner:el.querySelector(".g-swing"), angle:0, vel:0, lift:0, liftTo:0, phase:Math.random()*6.28};
 });
 var hoverIdx = -1, railVisible = true, lastScroll = 0, railRaf = null;
-function railMaxScroll(){ return Math.max(0, railWrap.scrollWidth - railWrap.clientWidth); }
+var railMaxCache = null;
+function railMaxScroll(){
+  if(railMaxCache === null)
+    railMaxCache = Math.max(0, railWrap.scrollWidth - railWrap.clientWidth);
+  return railMaxCache;
+}
+window.addEventListener("resize", function(){ railMaxCache = null; });
+window.addEventListener("load", function(){ railMaxCache = null; });
 var railProgressBar = document.getElementById("railProgressBar");
 function railFrame(t){
   railRaf = null;
@@ -1442,7 +1494,7 @@ function railFrame(t){
     if(railWrap.scrollLeft <= 0 || railWrap.scrollLeft >= railMaxScroll()) railVel = 0;
   }
   var maxS = railMaxScroll();
-  railProgressBar.style.width = (maxS ? 12 + 88 * (railWrap.scrollLeft / maxS) : 100) + "%";
+  railProgressBar.style.transform = "scaleX(" + (maxS ? 0.12 + 0.88 * (railWrap.scrollLeft / maxS) : 1) + ")";
   var speed = railWrap.scrollLeft - lastScroll; lastScroll = railWrap.scrollLeft;
   var swayTarget = Math.max(-7.5, Math.min(7.5, -speed * 0.55));
   for(var i = 0; i < swing.length; i++){
@@ -1501,8 +1553,8 @@ railItems.forEach(function(el, i){
 var cursorLabel = document.getElementById("cursorLabel");
 railWrap.addEventListener("pointermove", function(e){
   if(e.pointerType === "touch" || detailOpen){ cursorLabel.classList.remove("show"); return; }
-  cursorLabel.style.left = e.clientX + "px";
-  cursorLabel.style.top = e.clientY + "px";
+  cursorLabel.style.transform = "translate(" + e.clientX + "px," + e.clientY +
+    "px) translate(-50%,-160%)";
   cursorLabel.textContent = railDragging ? "Sliding…" :
     (hoverIdx >= 0 ? "Take it down ↓" : "Drag the rail ↔");
   cursorLabel.classList.add("show");
@@ -1560,7 +1612,7 @@ function swatchesHTML(p, current, attr){
   return '<div class="swatches" role="group" aria-label="Choose colour">' +
     p.colors.map(function(c){
       return '<button class="swatch'+(c.name===current?" on":"")+'" '+attr+'="'+c.name+'" ' +
-        'style="background:'+c.hex+'" aria-label="Colour '+c.name+'" aria-pressed="'+(c.name===current)+'"></button>';
+        'aria-label="Colour '+c.name+'" aria-pressed="'+(c.name===current)+'"><i style="background:'+c.hex+'"></i></button>';
     }).join("") + '<span class="swatch-name">'+current+'</span></div>';
 }
 function stockLineHTML(stock){
@@ -1644,6 +1696,7 @@ detailPanel.addEventListener("click", function(e){
 function openDetail(id, fromImg){
   var p = byId[id];
   detailId = id; detailSize = defaultSize(p); detailColour = p.colour; detailQty = 1; showingBack = false;
+  detailGarment.srcset = prodSrcset(p);
   detailGarment.src = p.img;
   detailGarment.alt = p.name + " on a hanger";
   detailGarment.style.transform = "";
@@ -1659,7 +1712,7 @@ function openDetail(id, fromImg){
     requestAnimationFrame(function(){
       var to = detailGarment.getBoundingClientRect();
       var clone = document.createElement("img");
-      clone.src = p.imgH; clone.alt = ""; clone.className = "fly-clone";
+      clone.src = fromImg.currentSrc || p.imgH; clone.alt = ""; clone.className = "fly-clone";
       clone.style.left = from.left+"px"; clone.style.top = from.top+"px";
       clone.style.width = from.width+"px"; clone.style.height = from.height+"px";
       clone.style.zIndex = 30;
@@ -1731,6 +1784,7 @@ function flipDetail(fromDrag){
   ], {duration:640, easing:"cubic-bezier(.4,.1,.3,1)", fill:"forwards"});
   setTimeout(function(){
     showingBack = !showingBack;
+    detailGarment.srcset = showingBack ? backSrcset(p) : prodSrcset(p);
     detailGarment.src = showingBack ? p.back : p.img;
     detailGarment.alt = p.name + (showingBack ? ", back view" : " on a hanger");
     var flipBtn = document.getElementById("detailFlip");
@@ -1744,12 +1798,17 @@ function flipDetail(fromDrag){
    Pointer brushes past -> each piece tilts/lifts on a damped spring,
    neighbours react by distance, everything settles without jitter. */
 var swayItems = new Map(), swayRaf = null, swayLast = 0;
+var swayRects = new WeakMap(), swayContainers = new Set();
 function registerSway(scope, sel){
+  swayRects.delete(scope);          /* items were re-rendered: rects are stale */
   if(reducedMotion) return;
   scope.querySelectorAll(sel).forEach(function(el){
     if(!swayItems.has(el)) swayItems.set(el, {a:0, v:0, l:0, lv:0, ta:0, tl:0});
   });
 }
+function clearSwayRects(){ swayContainers.forEach(function(c){ swayRects.delete(c); }); }
+window.addEventListener("resize", clearSwayRects);
+window.addEventListener("scroll", clearSwayRects, {passive:true});
 function swayLoop(t){
   var dt = Math.min(.032, (t - swayLast) / 1000 || .016), active = false;
   swayLast = t;
@@ -1769,6 +1828,7 @@ function swayKick(){
 }
 function bindSway(container, sel){
   if(reducedMotion) return;
+  swayContainers.add(container);
   var lastX = null, lastT = 0;
   container.addEventListener("pointermove", function(e){
     if(e.pointerType === "touch") return;
@@ -1776,9 +1836,19 @@ function bindSway(container, sel){
     if(lastX !== null && now > lastT) vel = (e.clientX - lastX) / Math.max(now - lastT, 1) * 16.7;
     lastX = e.clientX; lastT = now;
     var tilt = Math.max(-2.6, Math.min(2.6, vel * .055));
-    container.querySelectorAll(sel).forEach(function(el){
+    var els = container.querySelectorAll(sel);
+    var rects = swayRects.get(container);
+    if(!rects || rects.length !== els.length){
+      /* read every rect in one batch, then cache until scroll/resize/re-render */
+      rects = Array.prototype.map.call(els, function(el){
+        var b = el.getBoundingClientRect();
+        return {left:b.left, right:b.right, top:b.top, bottom:b.bottom, width:b.width};
+      });
+      swayRects.set(container, rects);
+    }
+    els.forEach(function(el, i){
       var s = swayItems.get(el); if(!s) return;
-      var r = el.getBoundingClientRect(), cx = r.left + r.width / 2;
+      var r = rects[i], cx = r.left + r.width / 2;
       var dx = e.clientX - cx, sigma = Math.max(170, r.width * .9);
       var inf = Math.exp(-(dx * dx) / (2 * sigma * sigma));
       var over = e.clientX >= r.left && e.clientX <= r.right &&
@@ -1808,7 +1878,7 @@ var modelEls = LOOKS.map(function(look, i){
   el.className = "model";
   el.setAttribute("aria-label", look.alt + " — tap to bring to centre");
   el.innerHTML = '<div class="bob" style="animation-delay:'+(i*0.55)+'s">' +
-    '<div class="m-shadow"></div><img src="'+look.model+'" width="'+look.mw+'" height="'+look.mh+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+look.alt+'"></div>';
+    '<div class="m-shadow"></div><img src="'+look.model+'" srcset="'+imgSrcset(look.model, look.mw, [360])+'" sizes="(max-width:900px) 46vw, 300px" width="'+look.mw+'" height="'+look.mh+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+look.alt+'"></div>';
   el.addEventListener("click", function(){
     if(modelDragMoved) return;
     if(i !== centerIdx) setCenter(i);
@@ -1820,6 +1890,8 @@ var dotsWrap = document.getElementById("modelDots");
 dotsWrap.innerHTML = LOOKS.map(function(l,i){
   return '<button data-dot="'+i+'" aria-label="Show look '+(i+1)+'"></button>';
 }).join("");
+var dotBtns = Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
+var lookCountEl = document.getElementById("lookCount");
 dotsWrap.addEventListener("click", function(e){
   var d = e.target.closest("[data-dot]");
   if(d) setCenter(+d.getAttribute("data-dot"));
@@ -1829,8 +1901,10 @@ dotsWrap.addEventListener("click", function(e){
        release and it snaps (with flick momentum) to the nearest look --- */
 var floatPos = 0, modelAnim = null;
 function normIdx(i){ var n = LOOKS.length; return ((Math.round(i) % n) + n) % n; }
+var stageWidthCache = 0;
 function spacingPx(){
-  var w = modelStage.clientWidth || 600;
+  if(!stageWidthCache) stageWidthCache = modelStage.clientWidth || 600;
+  var w = stageWidthCache;
   return Math.max(150, Math.min(w * (window.innerWidth <= 900 ? 0.44 : 0.36), 360));
 }
 function renderModels(){
@@ -1850,11 +1924,12 @@ function renderModels(){
     if(a > 1.5) el.setAttribute("aria-hidden","true"); else el.removeAttribute("aria-hidden");
   });
   var idx = normIdx(floatPos);
-  dotsWrap.querySelectorAll("button").forEach(function(d, i){
-    d.classList.toggle("on", i === idx);
-  });
-  document.getElementById("lookCount").textContent =
-    ("0" + (idx + 1)).slice(-2) + " / " + ("0" + LOOKS.length).slice(-2);
+  if(idx !== renderModels._shownIdx){
+    renderModels._shownIdx = idx;
+    dotBtns.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
+    lookCountEl.textContent =
+      ("0" + (idx + 1)).slice(-2) + " / " + ("0" + LOOKS.length).slice(-2);
+  }
   if(idx !== centerIdx){           /* panel follows the model under your hand */
     centerIdx = idx;
     lookFade.classList.add("out");
@@ -1882,7 +1957,7 @@ function setCenter(i){
 }
 document.getElementById("modelPrev").addEventListener("click", function(){ animateModelsTo(Math.round(floatPos) - 1); });
 document.getElementById("modelNext").addEventListener("click", function(){ animateModelsTo(Math.round(floatPos) + 1); });
-window.addEventListener("resize", renderModels);
+window.addEventListener("resize", function(){ stageWidthCache = 0; renderModels(); });
 
 var modelDrag = null, modelDragMoved = false;
 modelStage.addEventListener("pointerdown", function(e){
@@ -1962,7 +2037,7 @@ function renderLook(){
     return '<div class="look-col" data-col="'+id+'">' +
       '<div class="look-swing" title="Take it down — '+p.name+'">' +
       '<span class="hanger look-hanger">'+HANGER_SVG+'</span>' +
-      '<div class="look-garment-wrap"><img class="look-garment" src="'+p.img+'" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+p.name+' on a hanger"></div></div>' +
+      '<div class="look-garment-wrap"><img class="look-garment" src="'+p.img+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 28vw, 170px" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+p.name+' on a hanger"></div></div>' +
       '<h3>'+p.name+'</h3><p class="d">'+p.line+'</p><div class="p">'+taka(p.price)+'</div>' +
       '<div class="look-sizes" role="group" aria-label="Size for '+p.name+'">' +
         sizeList(p).map(function(s){
@@ -2109,7 +2184,7 @@ function renderShop(animate){
     return '<article class="card" data-card="'+p.id+'" style="--d:'+(Math.min(i,12)*60)+'ms">' +
       '<div class="card-stage" data-view="'+p.id+'" title="Take it down — '+p.name+'">' +
         '<div class="card-swing"><span class="hanger card-hanger">'+HANGER_SVG+'</span>' +
-        '<div class="card-img-wrap"><img class="card-img" src="'+p.img+'" width="'+p.w+'" height="'+p.h+'" alt="'+p.name+' on a hanger" loading="lazy" decoding="async" fetchpriority="low"></div></div>' +
+        '<div class="card-img-wrap"><img class="card-img" src="'+p.img+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 42vw, (max-width:1120px) 29vw, 21vw" width="'+p.w+'" height="'+p.h+'" alt="'+p.name+' on a hanger" loading="lazy" decoding="async" fetchpriority="low"></div></div>' +
         '<button class="qv-btn" data-qv="'+p.id+'" aria-label="Quick view '+p.name+'">Quick view</button>' +
         '<span class="card-view">Take it down ↓</span></div>' +
       '<div class="card-body">' +
@@ -2127,15 +2202,23 @@ function renderShop(animate){
       '</div></article>';
   }).join("");
   registerSway(shopGrid, ".card-swing");
-  shopGrid.querySelectorAll(".card").forEach(function(card){
-    if(animate === false || !cardObserver){ card.classList.add("in", "instant"); return; }
-    /* only hide cards already on screen (filter re-trigger, no flash);
-       below-fold cards stay visible in the DOM and animate as they
-       approach the viewport — never left blank if the observer misses */
-    var r = card.getBoundingClientRect();
-    if(r.top < window.innerHeight && r.bottom > 0) card.classList.add("pre");
-    cardObserver.observe(card);
-  });
+  var cards = shopGrid.querySelectorAll(".card");
+  if(animate === false || !cardObserver){
+    cards.forEach(function(card){ card.classList.add("in", "instant"); });
+  } else {
+    /* read every rect first, then write classes — no forced reflow per card.
+       Only hide cards already on screen (filter re-trigger, no flash);
+       below-fold cards stay visible and animate as they approach. */
+    var vh = window.innerHeight;
+    var onScreen = Array.prototype.map.call(cards, function(card){
+      var r = card.getBoundingClientRect();
+      return r.top < vh && r.bottom > 0;
+    });
+    cards.forEach(function(card, i){
+      if(onScreen[i]) card.classList.add("pre");
+      cardObserver.observe(card);
+    });
+  }
   setTimeout(function(){
     shopGrid.querySelectorAll(".card.pre").forEach(function(card){
       card.classList.remove("pre"); card.classList.add("in");
@@ -2223,6 +2306,7 @@ function renderQuickView(){
   var p = byId[qv.id], stock = stockFor(p, qv.colour, qv.size);
   if(qv.qty > Math.max(1, stock)) qv.qty = Math.max(1, stock);
   var img = document.getElementById("qvImg");
+  img.srcset = prodSrcset(p);
   img.src = p.img; img.alt = p.name + " in " + qv.colour;
   var f = colourOf(p, qv.colour).filter;
   img.style.filter = (f ? f + " " : "") + "drop-shadow(0 18px 16px rgba(50,40,25,.18))";
@@ -2336,7 +2420,7 @@ modelStage.addEventListener("keydown", function(e){
 
 /* ---------------- lookbook ---------------- */
 document.getElementById("lookbookGrid").innerHTML = LOOKS.map(function(look, i){
-  return '<div class="lb-card reveal"><img src="'+look.model+'" width="'+look.mw+'" height="'+look.mh+'" alt="'+look.alt+'" loading="lazy" decoding="async" fetchpriority="low">' +
+  return '<div class="lb-card reveal"><img src="'+look.model+'" srcset="'+imgSrcset(look.model, look.mw, [360])+'" sizes="(max-width:900px) 32vw, 180px" width="'+look.mw+'" height="'+look.mh+'" alt="'+look.alt+'" loading="lazy" decoding="async" fetchpriority="low">' +
     '<div class="micro">Look 0'+(i+1)+' · worn by '+look.worn+'</div><h3>'+look.title+'</h3>' +
     '<button class="look-add" data-look="'+i+'" style="margin-top:14px">Shop this look</button></div>';
 }).join("");
