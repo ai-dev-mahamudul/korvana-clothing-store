@@ -8,6 +8,7 @@
    shrink the visible height, which broke the layout vs Chrome mobile.
    Flag them before first paint so the compact rules below apply from frame one. */
 (function(){
+  document.documentElement.className += " js";
   var ua = navigator.userAgent || "";
   if(/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|Instagram|MicroMessenger/i.test(ua)){
     document.documentElement.className += " inapp";
@@ -38,6 +39,15 @@ section[id]{scroll-margin-top:var(--hdr)}
 body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--ink);width:100%;max-width:100%;overflow-x:clip;-webkit-font-smoothing:antialiased;
   -webkit-text-size-adjust:100%;text-size-adjust:100%}
 img{user-select:none;-webkit-user-drag:none;display:block}
+/* Below-fold / lazy product images stay invisible over their matching
+   stage background until decoded, then fade in once — never a pop/flash.
+   Images already decoded (cached) get .loaded in the same frame they are
+   inserted, so re-renders (filter, look change) show instantly. */
+img.img-fade{opacity:0;transition:opacity .38s ease}
+img.img-fade.loaded{opacity:1}
+.card-img.img-fade{transition:opacity .38s ease,filter .45s ease}
+.look-garment.img-fade{transition:opacity .38s ease,filter .45s ease}
+@media print{img.img-fade{opacity:1!important}}
 button{font-family:inherit;cursor:pointer;color:inherit}
 ::placeholder{color:var(--muted);opacity:1}
 .micro{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
@@ -100,7 +110,7 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .meta-row{transition:opacity .6s ease}
 
 /* ---------- detail (piece taken down) ---------- */
-.detail{position:absolute;inset:0;z-index:20;padding-top:var(--hdr);display:grid;
+.detail{position:absolute;inset:0;z-index:20;padding-top:var(--hdr);display:grid;background:var(--bg);
   grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .detail.open{opacity:1;visibility:visible;transition:opacity .45s ease}
 .hang-back{position:absolute;top:calc(var(--hdr) + 10px);right:clamp(18px,3.5vw,44px);z-index:5;
@@ -393,8 +403,7 @@ footer .logo{color:var(--ink)}
 .marquee-track span{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;padding:0 30px;white-space:nowrap}
 .marquee-track span i{font-style:normal;color:#e8c9a0}
 @keyframes marq{to{transform:translateX(-50%)}}
-.section{width:100%;max-width:100%;padding:clamp(64px,10svh,116px) clamp(18px,3.5vw,44px);
-  content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.section{width:100%;max-width:100%;padding:clamp(64px,10svh,116px) clamp(18px,3.5vw,44px)}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
 .sec-head .micro{color:var(--red)}
 .sec-head h2{font-size:clamp(42px,5.6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:.98;margin-top:10px}
@@ -488,8 +497,10 @@ footer .foot-cols{display:flex;gap:clamp(30px,5vw,80px);flex-wrap:wrap}
 footer .foot-cols b{display:block;color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
 footer a{color:var(--muted);text-decoration:none;display:flex;align-items:center;min-height:48px;padding:6px 0}
 footer a:hover{color:var(--red)}
-.reveal.in{animation:revealUp .85s cubic-bezier(.22,1,.36,1) both}
-@keyframes revealUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media print{.js .reveal{opacity:1!important;transform:none!important}}
 
 @media (max-width:1240px){
   .hdr-nav{gap:17px;margin-left:26px}
@@ -670,7 +681,8 @@ footer a:hover{color:var(--red)}
   .card.pre{opacity:1}
   .card.in{animation:none}
   .marquee-track{animation:none}
-  .reveal.in{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  img.img-fade{transition:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -737,7 +749,7 @@ footer a:hover{color:var(--red)}
     <div class="detail-stage">
       <div class="detail-piece" id="detailPiece" title="Drag across to see the other side">
         <span class="hanger detail-hanger" id="detailHanger"></span>
-        <img class="detail-garment" id="detailGarment" alt="" decoding="async" sizes="(max-width:900px) 64vw, 420px">
+        <img class="detail-garment" id="detailGarment" alt="" decoding="async" fetchpriority="high" sizes="(max-width:900px) 64vw, 420px">
         <div class="detail-shadow"></div>
       </div>
     </div>
@@ -942,7 +954,7 @@ footer a:hover{color:var(--red)}
     <button class="modal-close" id="qvClose" aria-label="Close quick view">✕ Close</button>
     <div class="modal-stage">
       <span class="hanger modal-hanger" id="qvHanger"></span>
-      <div class="modal-img-wrap"><img class="modal-img" id="qvImg" alt="" decoding="async" sizes="(max-width:900px) 78vw, 400px"></div>
+      <div class="modal-img-wrap"><img class="modal-img" id="qvImg" alt="" decoding="async" fetchpriority="high" sizes="(max-width:900px) 78vw, 400px"></div>
     </div>
     <div class="modal-body" id="qvBody"></div>
   </div>
@@ -1020,6 +1032,94 @@ function imgSrcset(src, w, steps){
 }
 function prodSrcset(p){ return imgSrcset(p.img, p.w, [360, 480]); }
 function backSrcset(p){ return p.bw ? imgSrcset(p.back, p.bw, [480]) : prodSrcset(p); }
+/* ---------- no-flash image pipeline ----------
+   Every product front/back is fetched + decoded before it is shown:
+   on hover/focus/touch of its rail piece, card or look column, and
+   staggered on idle for the rest. Decoded bitmaps are kept referenced
+   so the browser cannot evict them and re-decode (flash) on select. */
+var imgCache = {};   /* url -> {img, promise, decoded} */
+function preloadImage(url, priority){
+  if(!url) return Promise.resolve();
+  var hit = imgCache[url];
+  if(hit) return hit.promise;
+  var im = new Image();
+  im.decoding = "async";
+  try{ im.fetchPriority = priority || "low"; }catch(err){}
+  var entry = {img:im, decoded:false, promise:null};
+  entry.promise = new Promise(function(resolve){
+    im.onload = function(){
+      var done = function(){
+        entry.decoded = true;
+        document.querySelectorAll('img[src="' + url + '"]').forEach(function(el){
+          try{ if(el.loading === "lazy") el.loading = "eager"; }catch(err){}
+          if(el.classList.contains("img-fade")) el.classList.add("loaded");
+        });
+        resolve();
+      };
+      if(im.decode) im.decode().then(done, done); else done();
+    };
+    im.onerror = function(){ entry.decoded = true; resolve(); };
+  });
+  im.src = url;
+  imgCache[url] = entry;
+  return entry.promise;
+}
+function isDecoded(url){ return !!(imgCache[url] && imgCache[url].decoded); }
+function preloadProduct(p, priority){
+  if(!p) return Promise.resolve();
+  var front = preloadImage(p.img, priority || "high");
+  preloadImage(p.back, "low");            /* back ready before first flip */
+  return front;
+}
+/* mark an <img> visible only once its bitmap is decoded */
+function markLoaded(img){
+  if(!img) return;
+  var url = img.currentSrc || img.getAttribute("src") || "";
+  var rel = url.replace(/^.*?(assets\/)/, "$1");
+  if(img.complete && img.naturalWidth > 0 || isDecoded(rel)){
+    img.classList.add("loaded"); return;
+  }
+  var done = function(){ img.classList.add("loaded"); };
+  img.addEventListener("load", function(){
+    if(img.decode) img.decode().then(done, done); else done();
+  }, {once:true});
+  img.addEventListener("error", done, {once:true});
+}
+/* Prefetch below-fold images long before they reach the viewport:
+   1600px rootMargin flips lazy -> eager + decode, so by scroll time
+   the product is already painted-ready (no first-load flash). */
+var prefetchIO = ("IntersectionObserver" in window)
+  ? new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        prefetchIO.unobserve(en.target);
+        var img = en.target;
+        try{ img.loading = "eager"; img.fetchPriority = "auto"; }catch(err){}
+        var src = img.getAttribute("src");
+        if(src) preloadImage(src, "auto").then(function(){ markLoaded(img); });
+        markLoaded(img);
+      });
+    }, {rootMargin:"1600px 0px 1600px 0px", threshold:0})
+  : null;
+function watchImages(scope){
+  if(!scope) return;
+  scope.querySelectorAll("img").forEach(function(img){
+    if(img.classList.contains("img-fade")) markLoaded(img);
+    if(prefetchIO && img.loading === "lazy") prefetchIO.observe(img);
+    else if(img.classList.contains("img-fade")) markLoaded(img);
+  });
+}
+/* hover / focus / touch intent: decode front+back before the click lands */
+function bindPreloadIntent(scope, selector, idOf){
+  if(!scope) return;
+  var kick = function(e){
+    var el = e.target.closest ? e.target.closest(selector) : null;
+    if(el) preloadProduct(byId[idOf(el)], "high");
+  };
+  scope.addEventListener("pointerover", kick, {passive:true});
+  scope.addEventListener("pointerdown", kick, {passive:true});
+  scope.addEventListener("focusin", kick);
+}
 /* 12 different pieces — one scarlet dress only, no duplicates */
 var RAIL_IDS = ["trench","olive","shirt","dress","suit","waistcoat","blazer","champagne","rollneck","trouser","knit","jeans"];
 
@@ -1516,10 +1616,13 @@ railTrack.innerHTML = '<div class="rail-line" aria-hidden="true"></div>' + RAIL_
   var p = byId[id];
   var eagerN = window.innerWidth < 900 ? 3 : 5;
   var load = i === 0 ? ' fetchpriority="high"' : (i < eagerN ? '' : ' loading="lazy" fetchpriority="low"');
+  var fade = i < eagerN ? '' : ' img-fade';
   return '<button class="g-item" data-piece="'+id+'" aria-label="Take down '+p.name+', '+taka(p.price)+'">' +
-    '<span class="g-swing"><img class="g-img" src="'+p.imgH+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 47vw, (max-width:1500px) 19vw, 285px" width="'+p.w+'" height="'+p.h+'" decoding="async"'+load+' alt="'+p.name+' hanging on the rail"></span>' +
+    '<span class="g-swing"><img class="g-img'+fade+'" src="'+p.imgH+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 47vw, (max-width:1500px) 19vw, 285px" width="'+p.w+'" height="'+p.h+'" decoding="async"'+load+' alt="'+p.name+' hanging on the rail"></span>' +
     '<span class="g-tag">'+p.name+'<em>'+taka(p.price)+'</em></span></button>';
 }).join("");
+watchImages(railTrack);
+bindPreloadIntent(railTrack, "[data-piece]", function(el){ return el.getAttribute("data-piece"); });
 
 /* --- rail physics: drag with inertia, garments swing like pendulums,
        hover lifts one piece and nudges its neighbours --- */
@@ -1773,53 +1876,90 @@ detailPanel.addEventListener("click", function(e){
   }
 });
 
+var detailFromImg = null, detailOpenToken = 0;
+/* actual painted rect of an object-fit:contain image (top-centre for rail) */
+function drawnRect(img, aspect, topAligned){
+  var r = img.getBoundingClientRect();
+  var w = r.width, h = w / aspect;
+  if(h > r.height){ h = r.height; w = h * aspect; }
+  return {left:r.left + (r.width - w) / 2,
+          top: topAligned ? r.top : r.top + (r.height - h) / 2,
+          width:w, height:h};
+}
 function openDetail(id, fromImg){
   var p = byId[id];
-  detailId = id; detailSize = defaultSize(p); detailColour = p.colour; detailQty = 1; showingBack = false;
-  detailGarment.srcset = prodSrcset(p);
-  detailGarment.src = p.img;
-  detailGarment.alt = p.name + " on a hanger";
-  detailGarment.style.transform = "";
-  flipping = false;
-  preloadBack(p);   /* back view ready before the first flip — no flash */
-  renderDetailPanel();
-  detailOpen = true;
-  railSec.classList.add("detail-open");
-  detail.classList.add("open");
-  detail.setAttribute("aria-hidden","false");
-  if(fromImg && !reducedMotion){
-    /* FLIP: the piece travels down from the rail into your hands */
-    var from = fromImg.getBoundingClientRect();
-    detailGarment.style.visibility = "hidden";
-    requestAnimationFrame(function(){
-      var to = detailGarment.getBoundingClientRect();
-      var clone = document.createElement("img");
-      clone.src = fromImg.currentSrc || p.imgH; clone.alt = ""; clone.className = "fly-clone";
-      clone.style.left = from.left+"px"; clone.style.top = from.top+"px";
-      clone.style.width = from.width+"px"; clone.style.height = from.height+"px";
-      clone.style.zIndex = 30;
-      document.body.appendChild(clone);
-      var dx = (to.left + to.width/2) - (from.left + from.width/2);
-      var dy = (to.top + to.height/2) - (from.top + from.height/2);
-      var sc = to.height / Math.max(from.height,1);
-      clone.animate([
-        {transform:"translate(0,0) scale(1) rotate(0deg)"},
-        {transform:"translate("+(dx*0.5)+"px,"+(dy*0.5-26)+"px) scale("+((1+sc)/2)+") rotate(-2deg)", offset:.55},
-        {transform:"translate("+dx+"px,"+dy+"px) scale("+sc+") rotate(0deg)"}
-      ], {duration:780, easing:"cubic-bezier(.22,1,.36,1)", fill:"forwards"})
-      .finished.catch(function(){}).then(function(){
-        clone.remove();
-        detailGarment.style.visibility = "";
-        detailGarment.animate([{opacity:0},{opacity:1}],{duration:220});
+  var token = ++detailOpenToken;
+  /* capture the rail piece geometry now, before any async decode wait */
+  var aspect = p.w / p.h;
+  var from = (fromImg && !reducedMotion) ? drawnRect(fromImg, aspect, true) : null;
+  var fromSrc = fromImg ? (fromImg.currentSrc || p.imgH) : null;
+  /* front decoded before the detail is revealed — no blank/white flash.
+     Rail pieces are already decoded, so this resolves in a microtask;
+     shop/look opens use the scroll time to finish decoding. */
+  var ready = preloadProduct(p, "high");
+  Promise.race([ready, wait(700)]).then(function(){
+    if(token !== detailOpenToken) return;   /* superseded / closed meanwhile */
+    detailId = id; detailSize = defaultSize(p); detailColour = p.colour; detailQty = 1; showingBack = false;
+    detailGarment.width = p.w; detailGarment.height = p.h;
+    detailGarment.style.aspectRatio = p.w + " / " + p.h;
+    detailGarment.srcset = prodSrcset(p);
+    if(detailGarment.getAttribute("src") !== p.img) detailGarment.src = p.img;
+    detailGarment.alt = p.name + " on a hanger";
+    detailGarment.style.transform = "";
+    detailGarment.style.visibility = "";
+    detailGarment.getAnimations().forEach(function(a){ a.cancel(); });
+    flipping = false;
+    renderDetailPanel();
+    detailOpen = true;
+    railSec.classList.add("detail-open");
+    detail.classList.add("open");
+    detail.setAttribute("aria-hidden","false");
+    if(from){
+      /* FLIP morph: clone starts exactly over the painted rail garment
+         (source hidden, so no ghost double), lands exactly on the detail
+         garment, then crossfades out over it — garment never blinks. */
+      detailGarment.style.visibility = "hidden";
+      if(detailFromImg && detailFromImg !== fromImg) detailFromImg.style.visibility = "";
+      detailFromImg = fromImg;
+      fromImg.style.visibility = "hidden";
+      requestAnimationFrame(function(){
+        if(token !== detailOpenToken){ detailGarment.style.visibility = ""; return; }
+        var to = drawnRect(detailGarment, aspect, false);
+        var clone = document.createElement("img");
+        clone.src = fromSrc; clone.alt = ""; clone.className = "fly-clone";
+        clone.style.left = from.left + "px"; clone.style.top = from.top + "px";
+        clone.style.width = from.width + "px"; clone.style.height = from.height + "px";
+        clone.style.objectFit = "contain"; clone.style.zIndex = 30;
+        clone.style.transformOrigin = "0 0";
+        document.body.appendChild(clone);
+        var dx = to.left - from.left, dy = to.top - from.top;
+        var sc = to.width / Math.max(from.width, 1);
+        clone.animate([
+          {transform:"translate(0,0) scale(1) rotate(0deg)", opacity:1},
+          {transform:"translate("+(dx*0.5)+"px,"+(dy*0.5-26)+"px) scale("+((1+sc)/2)+") rotate(-2deg)", opacity:1, offset:.55},
+          {transform:"translate("+dx+"px,"+dy+"px) scale("+sc+") rotate(0deg)", opacity:1}
+        ], {duration:780, easing:"cubic-bezier(.22,1,.36,1)", fill:"forwards"})
+        .finished.catch(function(){}).then(function(){
+          /* reveal the real garment UNDER the clone, fade clone away */
+          detailGarment.style.visibility = "";
+          return clone.animate([{opacity:1},{opacity:0}],
+            {duration:200, easing:"ease-out", fill:"forwards"}).finished.catch(function(){});
+        }).then(function(){ clone.remove(); });
       });
-    });
-  }
+    }
+  });
 }
 function closeDetail(){
+  detailOpenToken++;                 /* cancel any pending open */
   detailOpen = false;
   railSec.classList.remove("detail-open");
   detail.classList.remove("open");
   detail.setAttribute("aria-hidden","true");
+  /* rail piece reappears only once the detail has faded away */
+  var src = detailFromImg; detailFromImg = null;
+  if(src) setTimeout(function(){
+    if(detailFromImg !== src) src.style.visibility = "";
+  }, reducedMotion ? 0 : 470);
 }
 document.getElementById("hangBack").addEventListener("click", closeDetail);
 document.addEventListener("keydown", function(e){
@@ -1841,7 +1981,7 @@ railTrack.addEventListener("click", function(e){
    Dragging follows the hand; releasing past the threshold completes the
    turn in the same direction with eased momentum. */
 var flipDrag = null, flipping = false;
-function preloadBack(p){ var i = new Image(); i.src = p.back; }
+function preloadBack(p){ return preloadImage(p.back, "high"); }
 detailPiece.addEventListener("pointerdown", function(e){
   if(flipping) return;
   flipDrag = {x:e.clientX, id:e.pointerId, moved:false};
@@ -1874,13 +2014,16 @@ function flipDetail(dir){
   var p = byId[detailId];
   preloadBack(p);
   if(reducedMotion){
-    showingBack = !showingBack;
-    detailGarment.srcset = showingBack ? backSrcset(p) : prodSrcset(p);
-    detailGarment.src = showingBack ? p.back : p.img;
-    detailGarment.alt = p.name + (showingBack ? ", back view" : " on a hanger");
-    var b0 = document.getElementById("detailFlip");
-    if(b0) b0.textContent = showingBack ? "See the front" : "See the back";
-    detailGarment.style.transform = "";
+    var nextUrl = showingBack ? p.img : p.back;
+    Promise.race([preloadImage(nextUrl, "high"), wait(700)]).then(function(){
+      showingBack = !showingBack;
+      detailGarment.srcset = showingBack ? backSrcset(p) : prodSrcset(p);
+      detailGarment.src = showingBack ? p.back : p.img;
+      detailGarment.alt = p.name + (showingBack ? ", back view" : " on a hanger");
+      var b0 = document.getElementById("detailFlip");
+      if(b0) b0.textContent = showingBack ? "See the front" : "See the back";
+      detailGarment.style.transform = "";
+    });
     return;
   }
   flipping = true;
@@ -1893,6 +2036,9 @@ function flipDetail(dir){
     {transform:"perspective(1100px) rotateY(" + (dir * 90) + "deg) scale(.985)"}
   ], {duration:outMs, easing:"cubic-bezier(.45,.05,.65,.4)", fill:"forwards"});
   out.finished.catch(function(){}).then(function(){
+    /* stay edge-on until the other side is decoded — no blank rotate-in */
+    return Promise.race([preloadImage(showingBack ? p.img : p.back, "high"), wait(600)]);
+  }).then(function(){
     showingBack = !showingBack;
     detailGarment.srcset = showingBack ? backSrcset(p) : prodSrcset(p);
     detailGarment.src = showingBack ? p.back : p.img;
@@ -1997,7 +2143,7 @@ var modelEls = LOOKS.map(function(look, i){
   el.className = "model";
   el.setAttribute("aria-label", look.alt + " — tap to bring to centre");
   el.innerHTML = '<div class="bob" style="animation-delay:'+(i*0.55)+'s">' +
-    '<div class="m-shadow"></div><img src="'+look.model+'" srcset="'+imgSrcset(look.model, look.mw, [360])+'" sizes="(max-width:900px) 46vw, 300px" width="'+look.mw+'" height="'+look.mh+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+look.alt+'"></div>';
+    '<div class="m-shadow"></div><img class="img-fade" src="'+look.model+'" srcset="'+imgSrcset(look.model, look.mw, [360])+'" sizes="(max-width:900px) 46vw, 300px" width="'+look.mw+'" height="'+look.mh+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+look.alt+'"></div>';
   el.addEventListener("click", function(){
     if(modelDragMoved) return;
     if(i !== centerIdx) setCenter(i);
@@ -2142,6 +2288,7 @@ modelStage.addEventListener("pointerup", endModelDrag);
 modelStage.addEventListener("pointercancel", endModelDrag);
 
 bindSway(lookCols, ".look-swing");
+bindPreloadIntent(lookCols, "[data-col]", function(el){ return el.getAttribute("data-col"); });
 function renderLook(){
   var look = LOOKS[centerIdx];
   document.getElementById("lookWorn").textContent = "Three pieces — worn by " + look.worn;
@@ -2156,7 +2303,7 @@ function renderLook(){
     return '<div class="look-col" data-col="'+id+'">' +
       '<div class="look-swing" title="Take it down — '+p.name+'">' +
       '<span class="hanger look-hanger">'+HANGER_SVG+'</span>' +
-      '<div class="look-garment-wrap"><img class="look-garment" src="'+p.img+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 28vw, 170px" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+p.name+' on a hanger"></div></div>' +
+      '<div class="look-garment-wrap"><img class="look-garment img-fade'+(isDecoded(p.img)?' loaded':'')+'" src="'+p.img+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 28vw, 170px" width="'+p.w+'" height="'+p.h+'" loading="lazy" decoding="async" fetchpriority="low" alt="'+p.name+' on a hanger"></div></div>' +
       '<h3>'+p.name+'</h3><p class="d">'+p.line+'</p><div class="p">'+taka(p.price)+'</div>' +
       '<div class="look-sizes" role="group" aria-label="Size for '+p.name+'">' +
         sizeList(p).map(function(s){
@@ -2167,6 +2314,11 @@ function renderLook(){
   }).join("");
   document.getElementById("lookTotal").textContent = taka(total);
   registerSway(lookCols, ".look-swing");
+  watchImages(lookCols);
+  /* next look decoded before the carousel turns to it */
+  var nxt = LOOKS[(centerIdx + 1) % LOOKS.length];
+  preloadImage(nxt.model, "low");
+  nxt.items.forEach(function(id){ preloadProduct(byId[id], "low"); });
 }
 /* look garments react like the rail: hover one and it sways on its hanger,
    its name lights up, neighbours sway a little; click takes it down */
@@ -2286,9 +2438,10 @@ var cardObserver = ("IntersectionObserver" in window && !reducedMotion)
           cardObserver.unobserve(en.target);
         }
       });
-    }, {threshold:0, rootMargin:"0px 0px 14% 0px"})
+    }, {threshold:0, rootMargin:"0px 0px 35% 0px"})
   : null;
 bindSway(shopGrid, ".card-swing");
+bindPreloadIntent(shopGrid, "[data-card]", function(el){ return el.getAttribute("data-card"); });
 function renderShop(animate){
   var list = filteredProducts();
   document.getElementById("resultsCount").textContent =
@@ -2303,7 +2456,7 @@ function renderShop(animate){
     return '<article class="card" data-card="'+p.id+'" style="--d:'+(Math.min(i,12)*60)+'ms">' +
       '<div class="card-stage" data-view="'+p.id+'" title="Take it down — '+p.name+'">' +
         '<div class="card-swing"><span class="hanger card-hanger">'+HANGER_SVG+'</span>' +
-        '<div class="card-img-wrap"><img class="card-img" src="'+p.img+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 42vw, (max-width:1120px) 29vw, 21vw" width="'+p.w+'" height="'+p.h+'" alt="'+p.name+' on a hanger" loading="lazy" decoding="async" fetchpriority="low"></div></div>' +
+        '<div class="card-img-wrap"><img class="card-img img-fade'+(isDecoded(p.img)?' loaded':'')+'" src="'+p.img+'" srcset="'+prodSrcset(p)+'" sizes="(max-width:900px) 42vw, (max-width:1120px) 29vw, 21vw" width="'+p.w+'" height="'+p.h+'" alt="'+p.name+' on a hanger" loading="lazy" decoding="async" fetchpriority="low"></div></div>' +
         '<button class="qv-btn" data-qv="'+p.id+'" aria-label="Quick view '+p.name+'">Quick view</button>' +
         '<span class="card-view">Take it down ↓</span></div>' +
       '<div class="card-body">' +
@@ -2321,28 +2474,19 @@ function renderShop(animate){
       '</div></article>';
   }).join("");
   registerSway(shopGrid, ".card-swing");
+  watchImages(shopGrid);
   var cards = shopGrid.querySelectorAll(".card");
   if(animate === false || !cardObserver){
     cards.forEach(function(card){ card.classList.add("in", "instant"); });
   } else {
-    /* read every rect first, then write classes — no forced reflow per card.
-       Only hide cards already on screen (filter re-trigger, no flash);
-       below-fold cards stay visible and animate as they approach. */
-    var vh = window.innerHeight;
-    var onScreen = Array.prototype.map.call(cards, function(card){
-      var r = card.getBoundingClientRect();
-      return r.top < vh && r.bottom > 0;
-    });
-    cards.forEach(function(card, i){
-      if(onScreen[i]) card.classList.add("pre");
+    /* every card starts hidden (same frame as insertion, before paint)
+       and the observer fires 35% of a viewport early, so the entrance
+       is already running before the card scrolls into view — no flash */
+    cards.forEach(function(card){
+      card.classList.add("pre");
       cardObserver.observe(card);
     });
   }
-  setTimeout(function(){
-    shopGrid.querySelectorAll(".card.pre").forEach(function(card){
-      card.classList.remove("pre"); card.classList.add("in");
-    });
-  }, 2600);
 }
 function setShopFilter(cat){
   shopFilter = cat; state.filters.cat = cat;
@@ -2425,8 +2569,10 @@ function renderQuickView(){
   var p = byId[qv.id], stock = stockFor(p, qv.colour, qv.size);
   if(qv.qty > Math.max(1, stock)) qv.qty = Math.max(1, stock);
   var img = document.getElementById("qvImg");
-  img.srcset = prodSrcset(p);
-  img.src = p.img; img.alt = p.name + " in " + qv.colour;
+  img.width = p.w; img.height = p.h;
+  img.style.aspectRatio = p.w + " / " + p.h;
+  if(img.getAttribute("src") !== p.img){ img.srcset = prodSrcset(p); img.src = p.img; }
+  img.alt = p.name + " in " + qv.colour;
   var f = colourOf(p, qv.colour).filter;
   img.style.filter = (f ? f + " " : "") + "drop-shadow(0 18px 16px rgba(50,40,25,.18))";
   document.getElementById("qvBody").innerHTML =
@@ -2489,10 +2635,13 @@ function openQuickView(id){
   var p = byId[id];
   qv = {id:id, colour:p.colour, size:defaultSize(p), qty:1};
   state.selectedProductId = id; state.quickViewOpen = true;
-  renderQuickView();
-  quickViewEl.classList.add("open");
-  quickViewEl.removeAttribute("inert");
-  document.getElementById("qvClose").focus();
+  Promise.race([preloadProduct(p, "high"), wait(600)]).then(function(){
+    if(!state.quickViewOpen || qv.id !== id) return;
+    renderQuickView();
+    quickViewEl.classList.add("open");
+    quickViewEl.removeAttribute("inert");
+    document.getElementById("qvClose").focus();
+  });
 }
 function closeQuickView(){
   if(!quickViewEl.classList.contains("open")) return;
@@ -2539,7 +2688,7 @@ modelStage.addEventListener("keydown", function(e){
 
 /* ---------------- lookbook ---------------- */
 document.getElementById("lookbookGrid").innerHTML = LOOKS.map(function(look, i){
-  return '<div class="lb-card reveal"><img src="'+look.model+'" srcset="'+imgSrcset(look.model, look.mw, [360])+'" sizes="(max-width:900px) 32vw, 180px" width="'+look.mw+'" height="'+look.mh+'" alt="'+look.alt+'" loading="lazy" decoding="async" fetchpriority="low">' +
+  return '<div class="lb-card reveal"><img class="img-fade" src="'+look.model+'" srcset="'+imgSrcset(look.model, look.mw, [360])+'" sizes="(max-width:900px) 32vw, 180px" width="'+look.mw+'" height="'+look.mh+'" alt="'+look.alt+'" loading="lazy" decoding="async" fetchpriority="low">' +
     '<div class="micro">Look 0'+(i+1)+' · worn by '+look.worn+'</div><h3>'+look.title+'</h3>' +
     '<button class="look-add" data-look="'+i+'" style="margin-top:14px">Shop this look</button></div>';
 }).join("");
@@ -2559,7 +2708,7 @@ if("IntersectionObserver" in window && !reducedMotion){
     entries.forEach(function(en){
       if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
     });
-  }, {threshold:0.12});
+  }, {threshold:0, rootMargin:"0px 0px 22% 0px"});
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 } else {
   document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
@@ -2570,6 +2719,33 @@ renderBag();
 renderModels();
 renderLook();
 renderShop();
+watchImages(document.body);
+
+/* Idle warm-up: decode every remaining front/back/model/hero in the
+   background (low priority, one at a time) so selecting or scrolling
+   to any product is instant. Skipped on data-saver / 2G — hover and
+   the 1600px prefetch observer still cover those users. */
+(function idleWarmup(){
+  var conn = navigator.connection || {};
+  if(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")) return;
+  var queue = [];
+  RAIL_IDS.forEach(function(id){ queue.push(byId[id].img); });
+  RAIL_IDS.forEach(function(id){ queue.push(byId[id].back); });
+  LOOKS.forEach(function(l){ queue.push(l.model); });
+  queue.push("assets/24e24af883ad.webp", "assets/6b42b83ee41f.webp",
+             "assets/204915ba9cfd.webp", "assets/88e4fd323ee0.webp");
+  var i = 0;
+  function step(){
+    while(i < queue.length && isDecoded(queue[i])) i++;
+    if(i >= queue.length) return;
+    preloadImage(queue[i++], "low").then(function(){
+      if("requestIdleCallback" in window) requestIdleCallback(step, {timeout:2500});
+      else setTimeout(step, 160);
+    });
+  }
+  if("requestIdleCallback" in window) requestIdleCallback(step, {timeout:3000});
+  else setTimeout(step, 1200);
+})();
 </script>
 </body>
 </html>
