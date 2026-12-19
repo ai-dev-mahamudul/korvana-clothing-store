@@ -47,11 +47,11 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
   scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .rail-wrap::-webkit-scrollbar{display:none}
 .rail-wrap.dragging{cursor:grabbing}
-.rail-line{position:absolute;left:0;right:0;top:13px;height:2px;background:#c9c2b4;box-shadow:0 1px 0 rgba(255,255,255,.7)}
-.rail-track{display:flex;align-items:flex-start;width:max-content;padding:0 clamp(14px,2.5vw,40px) 52px;transition:opacity .6s ease,filter .6s ease}
-.g-item{flex:0 0 clamp(196px,17.5vw,258px);background:none;border:0;position:relative;padding:0 7px;text-align:center}
+.rail-line{position:absolute;left:0;right:0;top:35px;height:2px;background:#c9c2b4;box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.rail-track{position:relative;display:flex;align-items:flex-start;width:max-content;padding:22px clamp(14px,2.5vw,40px) 52px;transition:opacity .6s ease,filter .6s ease}
+.g-item{flex:0 0 clamp(210px,19vw,285px);background:none;border:0;position:relative;padding:0 7px;text-align:center}
 .g-swing{display:block;transform-origin:50% 2.5%;will-change:transform}
-.g-item .g-img{height:clamp(340px,55vh,545px);width:100%;object-fit:contain;object-position:top center;
+.g-item .g-img{height:clamp(360px,60vh,580px);width:100%;object-fit:contain;object-position:top center;
   filter:drop-shadow(0 16px 14px rgba(50,40,25,.14));pointer-events:none}
 .g-item .g-tag{position:absolute;left:50%;bottom:-38px;transform:translate(-50%,6px);white-space:nowrap;
   font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:.35s ease;pointer-events:none}
@@ -67,12 +67,10 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .rail-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:rgba(244,241,236,.8);font-size:16px;transition:.2s}
 .rail-arrows button:hover{background:var(--ink);color:#fff}
 .rail-sec.detail-open .rail-progress,.rail-sec.detail-open .rail-arrows{opacity:0;pointer-events:none}
-.rail-title{position:absolute;left:clamp(18px,3.5vw,44px);bottom:clamp(20px,4.5vh,44px);
-  font-size:clamp(64px,9.5vw,138px);font-weight:700;letter-spacing:-.045em;line-height:.92;transition:opacity .6s ease;pointer-events:none}
 .rail-hint{position:absolute;right:clamp(18px,3.5vw,44px);bottom:clamp(24px,5vh,50px);text-align:right;
   font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.9;transition:opacity .6s ease;pointer-events:none}
 .rail-sec.detail-open .rail-track{opacity:.13;filter:grayscale(1) blur(1.5px)}
-.rail-sec.detail-open .rail-title,.rail-sec.detail-open .rail-hint,.rail-sec.detail-open .meta-row{opacity:0}
+.rail-sec.detail-open .rail-hint,.rail-sec.detail-open .meta-row{opacity:0}
 .meta-row{transition:opacity .6s ease}
 
 /* ---------- detail (piece taken down) ---------- */
@@ -125,7 +123,7 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 /* ---------- SCENE 2 · MODELS / IN THIS LOOK ---------- */
 .models-sec{position:relative;min-height:100svh;width:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
   border-top:1px solid var(--line);overflow:hidden}
-.model-stage{position:relative;min-height:640px;min-width:0;overflow:hidden;cursor:grab;touch-action:pan-y;
+.model-stage{position:relative;min-height:640px;min-width:0;overflow:hidden;cursor:grab;touch-action:pan-y;overscroll-behavior-x:contain;
   background:linear-gradient(180deg,#f6f3ee 0%,#f1ece3 72%,#e9e1d2 72.2%,#efe8da 100%)}
 .model-stage:active{cursor:grabbing}
 .stage-meta{position:absolute;top:22px;left:clamp(18px,3vw,40px);z-index:30;pointer-events:none}
@@ -166,6 +164,13 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .look-garment-wrap{height:clamp(168px,24vh,228px);display:flex;align-items:flex-start;justify-content:center;margin-top:-54px}
 .look-garment{max-height:100%;max-width:100%;object-fit:contain;object-position:top center;
   filter:drop-shadow(0 14px 12px rgba(50,40,25,.15));transition:opacity .4s ease}
+.look-swing{transform-origin:50% 8px;cursor:pointer;will-change:transform}
+.look-col.hover .look-swing{animation:lookSway 1.5s ease-in-out infinite alternate}
+.look-col.near .look-swing{animation:lookSwayNear 1.5s ease-in-out infinite alternate}
+@keyframes lookSway{from{transform:translateY(-1px) rotate(-1.6deg)}to{transform:translateY(-4px) rotate(1.6deg)}}
+@keyframes lookSwayNear{from{transform:rotate(-0.7deg)}to{transform:translateY(-2px) rotate(0.7deg)}}
+.look-col h3{transition:color .25s ease}
+.look-col.hover h3{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .look-col h3{font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-top:14px;min-height:34px}
 .look-col .d{font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px;min-height:50px}
 .look-col .p{font-size:13px;font-weight:700;margin-top:6px}
@@ -194,6 +199,16 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
   will-change:transform,opacity;filter:drop-shadow(0 26px 26px rgba(50,40,25,.30))}
 .paper-bag img{width:100%;height:100%;object-fit:contain}
 .paper-bag-front{z-index:85;filter:none}
+.fold-stage{position:fixed;z-index:84;pointer-events:none;perspective:950px;will-change:transform,opacity}
+.fold-band{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;
+  will-change:transform,clip-path,filter}
+.fold-crease-h{position:absolute;left:3%;right:3%;height:13px;transform:translateY(-50%);opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(60,45,25,.30) 47%,rgba(255,255,255,.38) 55%,transparent)}
+.fold-panel{position:absolute;left:0;top:0;width:100%;height:25%;will-change:transform,filter}
+.fold-panel-inner{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 400%;
+  background-position:0 100%;transform:scaleY(-1)}
+.fold-crease-v{position:absolute;top:0;height:25%;width:13px;transform:translateX(-50%);opacity:0;z-index:9;
+  background:linear-gradient(90deg,transparent,rgba(60,45,25,.30) 47%,rgba(255,255,255,.38) 55%,transparent)}
 /* ---------- bag drawer / toast / footer ---------- */
 .scrim{position:fixed;inset:0;background:rgba(22,19,15,.45);z-index:90;opacity:0;pointer-events:none;transition:.3s}
 .scrim.open{opacity:1;pointer-events:auto}
@@ -364,7 +379,7 @@ footer .logo{color:var(--ink)}
 .card-img{max-height:100%;max-width:88%;object-fit:contain;object-position:top center;
   filter:drop-shadow(0 16px 14px rgba(50,40,25,.16));transform-origin:50% 4%;
   transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.card:hover .card-img{transform:translateY(-12px) rotate(-1.6deg) scale(1.04)}
+.card:hover .card-img{transform:translateY(-5px) rotate(-1.2deg) scale(1.02)}
 .card-view{position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:999px;
   padding:8px 14px;font-size:8.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
   opacity:0;transform:translateY(6px);transition:.3s ease;pointer-events:none}
@@ -456,7 +471,6 @@ footer a:hover{color:var(--red)}
   .rail-sec{min-height:620px}
   .g-item{flex:0 0 47vw}
   .g-item .g-img{height:47vh}
-  .rail-title{font-size:clamp(52px,15.5vw,76px);bottom:118px}
   .rail-hint{bottom:40px;right:18px;text-align:right;font-size:8.5px}
   .rail-progress{bottom:40px;left:18px;transform:none;width:34vw}
   .rail-arrows{bottom:118px;right:18px}
@@ -494,8 +508,31 @@ footer a:hover{color:var(--red)}
   .look-sizes button{min-width:29px;padding:5px 3px;font-size:9.5px}
   .paper-bag{width:142px}
 }
+/* ---------- curved corners: light modern radius on every box ---------- */
+:root{--r-sm:10px;--r-md:14px;--r-lg:20px}
+.bagcount{border-radius:999px}
+.sizes button,.look-sizes button,.card-sizes button{border-radius:var(--r-sm)}
+.btn-add,.btn-back,.btn-dark,.look-add,.complete,.card-add,.checkout,.place-order,
+.empty-state button{border-radius:var(--r-md)}
+.card{border-radius:var(--r-lg)}
+.lb-card,.cat-tile{border-radius:var(--r-lg)}
+.editorial .ed-img{border-radius:22px}
+.modal-card{border-radius:22px}
+.drawer{border-radius:22px 0 0 22px}
+.bitem .th{border-radius:var(--r-md)}
+.shop-toolbar .search,.shop-toolbar select{border-radius:var(--r-md)}
+.empty-state{border-radius:var(--r-lg)}
+.qty-stepper{border-radius:999px}
+.field input,.field textarea,.radio-row label{border-radius:var(--r-md)}
+.demo-tag{border-radius:999px}
+.demo-confirm{border-radius:var(--r-md)}
+.newsletter{border-radius:var(--r-md);overflow:hidden}
+.services{margin:0 clamp(18px,3.5vw,44px);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.model-dots button{border-radius:999px}
+.rail-progress,.rail-progress i{border-radius:999px}
 @media (prefers-reduced-motion:reduce){
   .model .bob{animation:none}
+  .look-col.hover .look-swing,.look-col.near .look-swing{animation:none}
   .marquee-track{animation:none}
   .reveal.in{animation:none}
   html{scroll-behavior:auto}
@@ -534,10 +571,8 @@ footer a:hover{color:var(--red)}
     <span class="micro">Dhaka</span>
   </div>
   <div class="rail-wrap" id="railWrap">
-    <div class="rail-line"></div>
     <div class="rail-track" id="railTrack"></div>
   </div>
-  <h1 class="rail-title">The Rail</h1>
   <div class="rail-progress" aria-hidden="true"><i id="railProgressBar"></i></div>
   <div class="rail-arrows">
     <button id="railPrev" aria-label="Slide rail back">←</button>
@@ -572,7 +607,7 @@ footer a:hover{color:var(--red)}
     <button class="model-arrow prev" id="modelPrev" aria-label="Previous look">←</button>
     <button class="model-arrow next" id="modelNext" aria-label="Next look">→</button>
     <div class="model-dots" id="modelDots"></div>
-    <div class="drag-pill">← Grab &amp; drag to turn →</div>
+    <div class="drag-pill">← Drag · swipe · slide →</div>
   </div>
   <div class="look-panel">
     <div class="look-fade" id="lookFade">
@@ -1025,7 +1060,8 @@ function toast(html){
 
 /* ---------------- the paper bag sequence ----------------
    Garment slips off its hanger (empty hanger stays and swings),
-   folds, drops into the white KORVANA bag that rises centre-stage,
+   folds in stages (bottom quarter up, half up, half up, sides in),
+   drops into the white KORVANA bag that rises centre-stage,
    then the bag flies to the BAG corner and the count goes up. */
 var paperBag = null, paperBagFront = null;
 function getPaperBag(){
@@ -1079,13 +1115,41 @@ async function addWithBagSequence(opts){
   if(btn){ btn.disabled = true; btn.classList.add("adding"); btn.textContent = "Adding…"; }
   try{
     var src = opts.sourceImg, r = src.getBoundingClientRect();
-    var clone = document.createElement("img");
-    clone.src = p.img; clone.alt = ""; clone.className = "fly-clone";
-    clone.style.left = r.left + "px"; clone.style.top = r.top + "px";
-    clone.style.width = r.width + "px"; clone.style.height = r.height + "px";
+    /* fold stage = the garment's actual rendered box (object-fit: contain) */
+    var cw = r.width, ch = r.height, cLeft = r.left, cTop = r.top;
+    if(src.naturalWidth && src.naturalHeight){
+      var fit = Math.min(r.width / src.naturalWidth, r.height / src.naturalHeight);
+      cw = src.naturalWidth * fit; ch = src.naturalHeight * fit;
+      var op = (getComputedStyle(src).objectPosition || "50% 50%").split(" ");
+      var opx = parseFloat(op[0]), opy = parseFloat(op[1]);
+      cLeft = r.left + (r.width - cw) * (isNaN(opx) ? 0.5 : opx / 100);
+      cTop = r.top + (r.height - ch) * (isNaN(opy) ? 0.5 : opy / 100);
+    }
+    var stage = document.createElement("div");
+    stage.className = "fold-stage";
+    stage.style.left = cLeft + "px"; stage.style.top = cTop + "px";
+    stage.style.width = cw + "px"; stage.style.height = ch + "px";
     var cf = colourOf(p, colourName).filter;
-    if(cf) clone.style.filter = cf + " drop-shadow(0 20px 20px rgba(50,40,25,.28))";
-    document.body.appendChild(clone);
+    stage.style.filter = (cf ? cf + " " : "") + "drop-shadow(0 20px 18px rgba(50,40,25,.26))";
+    /* four horizontal bands of the garment — folded one over the next */
+    var quarters = [[0,75],[25,50],[50,25],[75,0]];
+    var bands = quarters.map(function(q, i){
+      var b = document.createElement("div");
+      b.className = "fold-band";
+      b.style.backgroundImage = "url(" + p.img + ")";
+      b.style.clipPath = "inset(" + q[0] + "% 0% " + q[1] + "% 0%)";
+      b.style.zIndex = String(i + 1);
+      if(i > 0){   /* crease line along this band's fold edge */
+        var cr = document.createElement("div");
+        cr.className = "fold-crease-h";
+        cr.style.top = q[0] + "%";
+        b.appendChild(cr);
+        b._crease = cr;
+      }
+      stage.appendChild(b);
+      return b;
+    });
+    document.body.appendChild(stage);
     src.style.visibility = "hidden";
 
     /* small photoreal bag rises low in the anchor — never over the model */
@@ -1100,51 +1164,123 @@ async function addWithBagSequence(opts){
     [bagEl, paperBagFront].forEach(function(el){
       el.style.left = bagX + "px"; el.style.top = bagY + "px"; el.style.opacity = "0";
     });
-    clone.style.zIndex = 84;   /* between bag body (83) and bag front face (85) */
     var bagRise = animateBag([
       {transform:"translateY(64px) scale(.9)", opacity:0},
       {transform:"translateY(-6px) scale(1.02)", opacity:1, offset:.72},
       {transform:"translateY(0) scale(1)", opacity:1}
-    ], {duration:720, delay:420, easing:"cubic-bezier(.22,1,.36,1)", fill:"forwards"});
+    ], {duration:720, delay:1650, easing:"cubic-bezier(.22,1,.36,1)", fill:"forwards"});
 
+    function foldAnim(el, frames, dur){
+      return animateEl(el, frames, {duration:dur, easing:"cubic-bezier(.45,.05,.3,1)", fill:"forwards"});
+    }
+    function flipFrames(fromT, toT, overT){
+      return [
+        {transform:fromT, filter:"brightness(1)"},
+        {transform:overT, filter:"brightness(.97)", offset:.82},
+        {transform:toT, filter:"brightness(.96)"}
+      ];
+    }
     /* 1 · slip off the hanger (empty hanger stays and swings) */
     if(opts.hangerEl){
       opts.hangerEl.classList.remove("swing"); void opts.hangerEl.offsetWidth;
-      setTimeout(function(){ opts.hangerEl.classList.add("show","swing"); }, 300);
+      setTimeout(function(){ opts.hangerEl.classList.add("show","swing"); }, 260);
     }
-    await animateEl(clone, [
-      {transform:"translate(0,0) rotate(0deg) scale(1,1)"},
-      {transform:"translate(4px,-14px) rotate(-1.6deg) scale(1,1.01)", offset:.34},
-      {transform:"translate(0,30px) rotate(2.2deg) scale(.985,.965)"}
-    ], {duration:600, easing:"cubic-bezier(.45,.05,.35,1)", fill:"forwards"});
+    await foldAnim(stage, [
+      {transform:"translate(0,0) rotate(0deg)"},
+      {transform:"translate(3px,-10px) rotate(-1.4deg)", offset:.36},
+      {transform:"translate(6px,30px) rotate(2.2deg)"}
+    ], 460);
 
-    /* 2 · fold it in plain sight: sides in, then in half */
-    var foldScale = Math.max(0.16, Math.min(0.6, (bw * 0.5) / Math.max(r.width, 1)));
-    await animateEl(clone, [
-      {transform:"translate(0,30px) rotate(2.2deg) scale(.985,.965)"},
-      {transform:"translate(0,38px) rotate(-3deg) scale("+(foldScale*1.7)+",.82) skewY(2.5deg)", offset:.45},
-      {transform:"translate(0,46px) rotate(-2deg) scale("+foldScale+","+(foldScale*0.78)+")"}
-    ], {duration:700, easing:"cubic-bezier(.4,.05,.3,1)", fill:"forwards"});
+    /* 2 · fold one: bottom quarter folds up over the third */
+    bands[3].style.transformOrigin = "50% 75%";
+    await Promise.all([
+      foldAnim(bands[3], flipFrames("rotateX(0deg)", "rotateX(180deg)", "rotateX(187deg)"), 400),
+      animateEl(bands[3]._crease, [{opacity:0},{opacity:1}], {duration:400, fill:"forwards"})
+    ]);
+    /* 3 · fold two: the folded bottom half folds up over the second quarter */
+    bands[2].style.transformOrigin = "50% 50%";
+    await Promise.all([
+      foldAnim(bands[2], flipFrames("rotateX(0deg)", "rotateX(180deg)", "rotateX(187deg)"), 440),
+      foldAnim(bands[3], flipFrames("translateY(0%) rotateX(180deg)",
+                                    "translateY(-50%) rotateX(360deg)",
+                                    "translateY(-50%) rotateX(367deg)"), 440),
+      animateEl(bands[2]._crease, [{opacity:0},{opacity:1}], {duration:440, fill:"forwards"})
+    ]);
+    /* 4 · fold three: that stack folds up over the top quarter — a neat packet */
+    bands[1].style.transformOrigin = "50% 25%";
+    await Promise.all([
+      foldAnim(bands[1], flipFrames("rotateX(0deg)", "rotateX(180deg)", "rotateX(187deg)"), 460),
+      foldAnim(bands[2], flipFrames("translateY(0%) rotateX(180deg)",
+                                    "translateY(-50%) rotateX(360deg)",
+                                    "translateY(-50%) rotateX(367deg)"), 460),
+      foldAnim(bands[3], flipFrames("translateY(-50%) rotateX(360deg)",
+                                    "translateY(-50%) rotateX(540deg)",
+                                    "translateY(-50%) rotateX(547deg)"), 460),
+      animateEl(bands[1]._crease, [{opacity:0},{opacity:1}], {duration:460, fill:"forwards"})
+    ]);
+    /* 5 · folds four & five: left third, then right third, fold in over the centre.
+       Panels show the packet's top slice (bottom quarter, face down). */
+    var panels = ["left","right"].map(function(side, i){
+      var pan = document.createElement("div");
+      pan.className = "fold-panel";
+      pan.style.zIndex = String(7 + i);
+      pan.style.clipPath = side === "left" ? "inset(0% 66.667% 0% 0%)" : "inset(0% 0% 0% 66.667%)";
+      pan.style.transformOrigin = (side === "left" ? "33.333%" : "66.667%") + " 50%";
+      var inner = document.createElement("div");
+      inner.className = "fold-panel-inner";
+      inner.style.backgroundImage = "url(" + p.img + ")";
+      pan.appendChild(inner);
+      stage.appendChild(pan);
+      return pan;
+    });
+    var creasesV = ["33.333%","66.667%"].map(function(x){
+      var c = document.createElement("div");
+      c.className = "fold-crease-v";
+      c.style.left = x;
+      stage.appendChild(c);
+      return c;
+    });
+    function clipBands(leftIn, rightIn, dur){
+      return Promise.all(bands.map(function(b, i){
+        var q = quarters[i];
+        var from = b._clip || ("inset(" + q[0] + "% 0% " + q[1] + "% 0%)");
+        var to = "inset(" + q[0] + "% " + rightIn + "% " + q[1] + "% " + leftIn + "%)";
+        b._clip = to;
+        return animateEl(b, [{clipPath:from},{clipPath:to}],
+          {duration:dur, easing:"cubic-bezier(.45,.05,.3,1)", fill:"forwards"})
+          .then(function(){ b.style.clipPath = to; });
+      }));
+    }
+    await Promise.all([
+      foldAnim(panels[0], flipFrames("rotateY(0deg)", "rotateY(180deg)", "rotateY(187deg)"), 380),
+      clipBands(33.333, 0, 380),
+      animateEl(creasesV[0], [{opacity:0},{opacity:1}], {duration:380, fill:"forwards"})
+    ]);
+    await Promise.all([
+      foldAnim(panels[1], flipFrames("rotateY(0deg)", "rotateY(-180deg)", "rotateY(-187deg)"), 380),
+      clipBands(33.333, 33.333, 380),
+      animateEl(creasesV[1], [{opacity:0},{opacity:1}], {duration:380, fill:"forwards"})
+    ]);
 
-    /* 3 · carry the folded piece to just above the bag mouth */
+    /* 6 · carry the folded packet to just above the bag mouth */
+    var packetH = ch / 4;
     var mouthX = bagX + bw * 0.47, mouthY = bagY + bh * 0.40;
-    var cx = r.left + r.width / 2, cy = r.top + r.height / 2 + 46;
-    var foldedH = r.height * foldScale * 0.78;
-    var toX = mouthX - cx, toY = (mouthY - foldedH * 0.28) - cy;
-    await Promise.all([bagRise, animateEl(clone, [
-      {transform:"translate(0,46px) rotate(-2deg) scale("+foldScale+","+(foldScale*0.78)+")"},
-      {transform:"translate("+(toX*0.5)+"px,"+(toY*0.5-64)+"px) rotate(-7deg) scale("+foldScale+","+(foldScale*0.78)+")", offset:.55},
-      {transform:"translate("+toX+"px,"+toY+"px) rotate(-2deg) scale("+foldScale+","+(foldScale*0.78)+")"}
-    ], {duration:820, easing:"cubic-bezier(.3,.7,.3,1)", fill:"forwards"})]);
+    var dx = mouthX - (cLeft + cw / 2);
+    var dy = (mouthY - packetH * 0.22) - (cTop + ch / 8);
+    await Promise.all([bagRise, animateEl(stage, [
+      {transform:"translate(6px,30px) rotate(2.2deg)"},
+      {transform:"translate("+(dx*0.5)+"px,"+(dy*0.5-56)+"px) rotate(-4deg)", offset:.55},
+      {transform:"translate("+dx+"px,"+dy+"px) rotate(-2deg)"}
+    ], {duration:700, easing:"cubic-bezier(.3,.7,.3,1)", fill:"forwards"})]);
 
-    /* 4 · drop in — the bag's front face swallows it, fold still visible above */
-    var dropY = toY + bh * 0.46;
-    await animateEl(clone, [
-      {transform:"translate("+toX+"px,"+toY+"px) rotate(-2deg) scale("+foldScale+","+(foldScale*0.78)+")"},
-      {transform:"translate("+toX+"px,"+(toY+bh*0.2)+"px) rotate(1deg) scale("+(foldScale*0.92)+","+(foldScale*0.7)+")", offset:.55},
-      {transform:"translate("+toX+"px,"+dropY+"px) rotate(2deg) scale("+(foldScale*0.85)+","+(foldScale*0.6)+")"}
-    ], {duration:620, easing:"cubic-bezier(.55,.06,.68,.4)", fill:"forwards"});
-    clone.remove();
+    /* 7 · drop in — the bag's front face swallows the packet */
+    var dropY = dy + bh * 0.55 + packetH * 0.42;
+    await animateEl(stage, [
+      {transform:"translate("+dx+"px,"+dy+"px) rotate(-2deg) scale(1)", opacity:1},
+      {transform:"translate("+dx+"px,"+(dy+(dropY-dy)*0.55)+"px) rotate(0deg) scale(.97)", opacity:1, offset:.55},
+      {transform:"translate("+dx+"px,"+dropY+"px) rotate(1.5deg) scale(.93)", opacity:0}
+    ], {duration:580, easing:"cubic-bezier(.55,.06,.68,.4)", fill:"forwards"});
+    stage.remove();
 
     /* bag settles with the weight, button confirms */
     if(btn){ btn.classList.remove("adding"); btn.classList.add("added"); btn.textContent = "Added ✓"; }
@@ -1187,7 +1323,7 @@ async function addWithBagSequence(opts){
 var railSec = document.getElementById("railSec"),
     railWrap = document.getElementById("railWrap"),
     railTrack = document.getElementById("railTrack");
-railTrack.innerHTML = RAIL_IDS.map(function(id){
+railTrack.innerHTML = '<div class="rail-line" aria-hidden="true"></div>' + RAIL_IDS.map(function(id){
   var p = byId[id];
   return '<button class="g-item" data-piece="'+id+'" aria-label="Take down '+p.name+', '+taka(p.price)+'">' +
     '<span class="g-swing"><img class="g-img" src="'+p.imgH+'" alt="'+p.name+' hanging on the rail"></span>' +
@@ -1223,7 +1359,7 @@ function railFrame(t){
     s.vel += ((swayTarget + idle - s.angle) * 0.045 - s.vel * 0.075);
     s.angle += s.vel;
     s.lift += (s.liftTo - s.lift) * 0.13;
-    var liftPx = s.lift * 20, sc = 1 + s.lift * 0.055;
+    var liftPx = s.lift * 4, sc = 1 + s.lift * 0.014;   /* hook stays seated on the rod — sway, not lift */
     s.inner.style.transform = "translateY(" + (-liftPx) + "px) rotate(" + s.angle.toFixed(3) + "deg) scale(" + sc.toFixed(4) + ")";
   }
 }
@@ -1583,7 +1719,9 @@ modelStage.addEventListener("pointerdown", function(e){
   if(e.target.closest(".model-arrow") || e.target.closest(".model-dots")) return;
   if(modelAnim) cancelAnimationFrame(modelAnim);
   modelAnim = null;
+  var downModel = e.target.closest(".model");
   modelDrag = {x:e.clientX, id:e.pointerId, startFloat:floatPos,
+               downIdx: downModel ? modelEls.indexOf(downModel) : -1,
                lastX:e.clientX, lastT:performance.now(), vel:0};
   modelDragMoved = false;
   modelStage.classList.add("dragging");
@@ -1601,13 +1739,41 @@ modelStage.addEventListener("pointermove", function(e){
 });
 function endModelDrag(e){
   if(!modelDrag || e.pointerId !== modelDrag.id) return;
-  var vel = modelDrag.vel;               /* looks per second */
+  var vel = modelDrag.vel, downIdx = modelDrag.downIdx, moved = modelDragMoved;
   modelDrag = null;
   modelStage.classList.remove("dragging");
-  var target = Math.round(floatPos + Math.max(-1.15, Math.min(1.15, vel * 0.22)));
-  animateModelsTo(target);
+  if(!moved && downIdx >= 0 && downIdx !== centerIdx){
+    setCenter(downIdx);                  /* plain click / tap on a side model */
+  } else {
+    var target = Math.round(floatPos + Math.max(-1.15, Math.min(1.15, vel * 0.22)));
+    animateModelsTo(target);
+  }
   setTimeout(function(){ modelDragMoved = false; }, 90);
 }
+/* laptop trackpad: two-finger horizontal slide turns the carousel;
+   vertical scrolling still scrolls the page */
+var wheelTimer = null, wheelVel = 0, lastWheelT = 0;
+modelStage.addEventListener("wheel", function(e){
+  var dx = e.deltaX, dy = e.deltaY;
+  if(e.shiftKey && Math.abs(dx) < Math.abs(dy)) dx = dy;
+  if(Math.abs(dx) <= Math.abs(dy) * 0.6) return;   /* vertical intent — page scroll */
+  e.preventDefault();
+  if(modelAnim) cancelAnimationFrame(modelAnim);
+  modelAnim = null;
+  var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? modelStage.clientWidth : 1;
+  var move = dx * unit;
+  floatPos += move / spacingPx();
+  var now = performance.now(), dt = Math.max(1, now - lastWheelT);
+  lastWheelT = now;
+  wheelVel = wheelVel * 0.65 + (move / spacingPx() / dt * 1000) * 0.35;
+  renderModels();
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(function(){
+    var target = Math.round(floatPos + Math.max(-1, Math.min(1, wheelVel * 0.18)));
+    wheelVel = 0;
+    animateModelsTo(target);
+  }, 150);
+}, {passive:false});
 modelStage.addEventListener("pointerup", endModelDrag);
 modelStage.addEventListener("pointercancel", endModelDrag);
 
@@ -1623,8 +1789,9 @@ function renderLook(){
       if(avail.length) def = avail[0];
     }
     return '<div class="look-col" data-col="'+id+'">' +
+      '<div class="look-swing" title="Take it down — '+p.name+'">' +
       '<span class="hanger look-hanger">'+HANGER_SVG+'</span>' +
-      '<div class="look-garment-wrap"><img class="look-garment" src="'+p.img+'" alt="'+p.name+' on a hanger"></div>' +
+      '<div class="look-garment-wrap"><img class="look-garment" src="'+p.img+'" alt="'+p.name+' on a hanger"></div></div>' +
       '<h3>'+p.name+'</h3><p class="d">'+p.line+'</p><div class="p">'+taka(p.price)+'</div>' +
       '<div class="look-sizes" role="group" aria-label="Size for '+p.name+'">' +
         sizeList(p).map(function(s){
@@ -1635,7 +1802,39 @@ function renderLook(){
   }).join("");
   document.getElementById("lookTotal").textContent = taka(total);
 }
+/* look garments react like the rail: hover one and it sways on its hanger,
+   its name lights up, neighbours sway a little; click takes it down */
+var lookHoverCol = null;
+function setLookHover(col){
+  lookHoverCol = col;
+  var cols = lookCols.querySelectorAll(".look-col");
+  var idx = col ? Array.prototype.indexOf.call(cols, col) : -99;
+  cols.forEach(function(c, i){
+    c.classList.toggle("hover", i === idx);
+    c.classList.toggle("near", Math.abs(i - idx) === 1);
+  });
+}
+lookCols.addEventListener("pointerover", function(e){
+  if(e.pointerType === "touch") return;
+  var col = e.target.closest(".look-col");
+  if(col !== lookHoverCol) setLookHover(col);
+});
+lookCols.addEventListener("pointerleave", function(){ setLookHover(null); });
+lookCols.addEventListener("focusin", function(e){
+  var col = e.target.closest(".look-col");
+  if(col) setLookHover(col);
+});
+lookCols.addEventListener("focusout", function(e){
+  if(!lookCols.contains(e.relatedTarget)) setLookHover(null);
+});
 lookCols.addEventListener("click", function(e){
+  var swingEl = e.target.closest(".look-swing");
+  if(swingEl){
+    var id = swingEl.closest(".look-col").getAttribute("data-col");
+    document.getElementById("railSec").scrollIntoView({behavior: reducedMotion ? "auto" : "smooth"});
+    setTimeout(function(){ openDetail(id, null); }, reducedMotion ? 60 : 620);
+    return;
+  }
   var sizeBtn = e.target.closest("[data-lsize]");
   if(sizeBtn){
     sizeBtn.parentElement.querySelectorAll("button").forEach(function(b){
@@ -1931,7 +2130,7 @@ document.getElementById("newsletterForm").addEventListener("submit", function(e)
   this.reset();
 });
 modelStage.setAttribute("tabindex","0");
-modelStage.setAttribute("aria-label","Runway looks — drag, swipe, or use left and right arrow keys to turn");
+modelStage.setAttribute("aria-label","Runway looks — drag, swipe, slide two fingers sideways on a trackpad, click a side model, or use left and right arrow keys to turn");
 modelStage.addEventListener("keydown", function(e){
   if(e.key === "ArrowRight"){ e.preventDefault(); animateModelsTo(Math.round(floatPos) + 1); }
   if(e.key === "ArrowLeft"){ e.preventDefault(); animateModelsTo(Math.round(floatPos) - 1); }
