@@ -958,9 +958,7 @@ var byId = {}; PRODUCTS.forEach(function(p){ byId[p.id] = p; });
    display size (variants are still ~2x the CSS pixels they serve). */
 function imgSrcset(src, w, steps){
   var out = [];
-  steps.forEach(function(st){
-    if(st < w) out.push(src.replace(/\.webp$/, "-" + st + ".webp") + " " + st + "w");
-  });
+  /* variant files are hash-named in this build; serve original only */
   out.push(src + " " + w + "w");
   return out.join(", ");
 }
