@@ -16,9 +16,7 @@
 </script>
 <title>KORVANA — The Rail · Premium Clothing</title>
 <meta name="description" content="KORVANA premium clothing. Take a piece down from The Rail, add it to your bag, and shop the looks worn by our models.">
-<link rel="preload" as="image" href="assets/5bdb1c3991f5.webp" fetchpriority="high"
-  imagesrcset="assets/bec0cea669cb.webp 360w, assets/5bdb1c3991f5.webp 480w, assets/9c4dc4648480.webp 638w"
-  imagesizes="(max-width:900px) 47vw, (max-width:1500px) 19vw, 285px">
+<link rel="preload" as="image" href="assets/9c4dc4648480.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Font stylesheet loads async (display=swap): first paint uses the system
@@ -169,6 +167,7 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
 .model-stage.dragging .model{pointer-events:none}
 .drag-pill{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;pointer-events:none;
   background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;max-width:calc(100vw - 24px);text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font-size:9.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
 .model-dots{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);z-index:30;display:flex;gap:0}
 .model-dots button{width:48px;height:48px;border:0;background:none;padding:0;position:relative}.model-dots button::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:4px;border-radius:999px;background:#cfc7b8;transition:.25s}
@@ -537,16 +536,23 @@ footer a:hover{color:var(--red)}
   .service{border-top:1px solid var(--line)}
   .model-arrow{width:48px;height:48px}
   .model-arrow.prev{left:8px}.model-arrow.next{right:8px}
-  .detail{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow-y:auto;padding-bottom:34px}
-  .detail-stage{padding-top:34px}
-  .detail-garment{height:36svh;max-width:64vw}
-  .detail-panel{padding:18px 22px 0;max-width:none;background:linear-gradient(180deg,rgba(244,241,236,0),rgba(244,241,236,.92) 18%)}
-  .detail-panel h2{font-size:30px}
+  /* detail stacks in normal flow: garment fully above the panel, never over the name */
+  .detail{display:block;overflow-y:auto;overscroll-behavior:contain;padding:0 0 40px;background:var(--bg)}
+  .hang-back{top:calc(var(--hdr) + 10px)}
+  .detail-stage{display:block;padding:calc(var(--hdr) + 66px) 18px 4px}
+  .detail-piece{max-width:100%}
+  .detail-hanger{width:min(150px,44vw)}
+  .detail-garment{height:34svh;max-height:340px;max-width:62vw;margin-top:-58px}
+  .detail-panel{padding:16px 22px 0;max-width:none;transform:none;background:none}
+  .detail-panel h2{font-size:30px;overflow-wrap:break-word}
   .detail-actions .btn-add{flex:1;min-width:0}
   .models-sec{grid-template-columns:1fr;min-height:0}
   .model-stage{min-height:60svh;height:60svh}
-  .model{height:82%}
+  .model{height:66%;bottom:13%}
+  .stage-meta{top:16px}
   .stage-meta h2{font-size:28px}
+  .drag-pill{bottom:18px;padding:8px 14px;font-size:8.5px;letter-spacing:.16em}
+  .model-dots{bottom:32px}
   .look-panel{padding:26px 16px 34px}
   .look-garment-wrap{height:138px}
   .look-col h3{font-size:11.5px;min-height:30px}
@@ -574,8 +580,11 @@ footer a:hover{color:var(--red)}
   html.inapp .rail-progress{left:14px}
   html.inapp .rail-arrows{right:14px}
   html.inapp .model-stage{min-height:56svh;height:56svh}
-  html.inapp .drag-pill{font-size:8.5px;letter-spacing:.18em;padding:8px 14px;bottom:20px}
-  html.inapp .model-dots{bottom:36px}
+  html.inapp .model{height:62%;bottom:14%}
+  html.inapp .drag-pill{font-size:8px;letter-spacing:.13em;padding:8px 12px;bottom:16px;white-space:nowrap}
+  html.inapp .model-dots{bottom:30px}
+  html.inapp .detail-stage{padding-top:calc(var(--hdr) + 62px)}
+  html.inapp .detail-garment{height:32svh}
   html.inapp .look-panel{padding:24px 14px 30px}
   html.inapp .look-cols{gap:10px}
   html.inapp .look-garment-wrap{height:126px}
@@ -934,33 +943,31 @@ var PRODUCTS = [
  {id:"champagne", name:"Champagne Satin Dress", price:6450, cat:"Dresses", colour:"Champagne", fabric:"Sand-washed satin",
   line:"Sand-washed satin. Draped cowl, side slit.",
   desc:"Champagne satin with a draped cowl and side slit, made for candlelight and slow entrances.",
-  imgH:"assets/6f1bd29fc434.webp", img:"assets/6f1bd29fc434.webp", w:436, h:1250, back:"assets/6f1bd29fc434.webp"},
+  imgH:"assets/6f1bd29fc434.webp", img:"assets/6f1bd29fc434.webp", w:436, h:1250, back:"assets/4f9bea77e692.webp", bw:436},
  {id:"olive", name:"Olive Field Jacket", price:5950, cat:"Jackets", colour:"Olive", fabric:"Cotton ripstop",
   line:"Cotton ripstop. Stand collar, four bellows pockets.",
   desc:"A military field jacket softened for the city — stand collar, zip front and four pockets that actually fit things.",
-  imgH:"assets/1131cb5ae8fa.webp", img:"assets/1131cb5ae8fa.webp", w:871, h:1150, back:"assets/1131cb5ae8fa.webp"},
+  imgH:"assets/1131cb5ae8fa.webp", img:"assets/1131cb5ae8fa.webp", w:871, h:1150, back:"assets/06b589d2578d.webp", bw:976},
  {id:"waistcoat", name:"Sand Tailored Waistcoat", price:4250, cat:"Tailoring", colour:"Sand", fabric:"Linen-blend twill",
   line:"Linen-blend twill. Five buttons, welt pockets.",
   desc:"The piece that makes a shirt and trousers look decided — sand waistcoat with horn buttons and a clean V.",
-  imgH:"assets/2ac20699bc01.webp", img:"assets/2ac20699bc01.webp", w:653, h:1150, back:"assets/2ac20699bc01.webp"},
+  imgH:"assets/2ac20699bc01.webp", img:"assets/2ac20699bc01.webp", w:653, h:1150, back:"assets/ebe6588521d6.webp", bw:790},
  {id:"trouser", name:"Chocolate Pleated Trouser", price:4650, cat:"Trousers", colour:"Chocolate", fabric:"Wool-blend crepe",
   line:"Wool-blend crepe. Double pleat, wide leg.", sizes:["30","32","34","36"],
   desc:"High-waisted chocolate trousers with a double pleat and a wide, pressed leg that moves when you do.",
-  imgH:"assets/2d0abcb27ce5.webp", img:"assets/2d0abcb27ce5.webp", w:506, h:1150, back:"assets/2d0abcb27ce5.webp"},
+  imgH:"assets/2d0abcb27ce5.webp", img:"assets/2d0abcb27ce5.webp", w:506, h:1150, back:"assets/04a63e448232.webp", bw:521},
  {id:"rollneck", name:"Cream Roll Neck", price:3650, cat:"Knitwear", colour:"Cream", fabric:"Fine-spun merino blend",
   line:"Fine-spun merino blend. Rolled collar, ribbed cuff.",
   desc:"A cream roll neck fine enough to sit under tailoring and warm enough to replace a jacket on mild evenings.",
-  imgH:"assets/c4d00d28cf4d.webp", img:"assets/c4d00d28cf4d.webp", w:764, h:1150, back:"assets/c4d00d28cf4d.webp"}
+  imgH:"assets/c4d00d28cf4d.webp", img:"assets/c4d00d28cf4d.webp", w:764, h:1150, back:"assets/f625fc3497d7.webp", bw:818}
 ];
 var byId = {}; PRODUCTS.forEach(function(p){ byId[p.id] = p; });
-/* Responsive image delivery: smaller variants for small screens, the untouched
-   original for large/retina displays — sharpness never drops below the
-   display size (variants are still ~2x the CSS pixels they serve). */
+/* Never construct variant filenames ("-360"/"-480") at runtime: after the
+   export/hash step those generated names don't exist, so browsers picked a
+   404 candidate and the rail rendered blank (Messenger/Chrome mobile).
+   Only the real, literal file is ever referenced. */
 function imgSrcset(src, w, steps){
-  var out = [];
-  /* variant files are hash-named in this build; serve original only */
-  out.push(src + " " + w + "w");
-  return out.join(", ");
+  return src + " " + w + "w";
 }
 function prodSrcset(p){ return imgSrcset(p.img, p.w, [360, 480]); }
 function backSrcset(p){ return p.bw ? imgSrcset(p.back, p.bw, [480]) : prodSrcset(p); }
@@ -1698,6 +1705,8 @@ function openDetail(id, fromImg){
   detailGarment.src = p.img;
   detailGarment.alt = p.name + " on a hanger";
   detailGarment.style.transform = "";
+  flipping = false;
+  preloadBack(p);   /* back view ready before the first flip — no flash */
   renderDetailPanel();
   detailOpen = true;
   railSec.classList.add("detail-open");
@@ -1751,44 +1760,81 @@ railTrack.addEventListener("click", function(e){
   if(item) openDetail(item.getAttribute("data-piece"), item.querySelector("img"));
 });
 
-/* drag across the garment to turn it around */
-var flipDrag = null;
+/* drag across the garment to turn it around — one continuous 3D turn:
+   front rotates away to edge-on (90deg), the other side is swapped in at
+   that instant (preloaded, so no flash), then it rotates in from -90deg.
+   Dragging follows the hand; releasing past the threshold completes the
+   turn in the same direction with eased momentum. */
+var flipDrag = null, flipping = false;
+function preloadBack(p){ var i = new Image(); i.src = p.back; }
 detailPiece.addEventListener("pointerdown", function(e){
+  if(flipping) return;
   flipDrag = {x:e.clientX, id:e.pointerId, moved:false};
+  detailGarment.getAnimations().forEach(function(a){ a.cancel(); });
 });
 window.addEventListener("pointermove", function(e){
   if(!flipDrag || e.pointerId !== flipDrag.id) return;
   var dx = e.clientX - flipDrag.x;
   if(Math.abs(dx) > 6) flipDrag.moved = true;
-  var rot = Math.max(-72, Math.min(72, dx * 0.45));
-  detailGarment.style.transform = "rotateY(" + rot + "deg)";
+  var rot = Math.max(-82, Math.min(82, dx * 0.55));
+  detailGarment.style.transform = "perspective(1100px) rotateY(" + rot + "deg)";
 });
-window.addEventListener("pointerup", function(e){
+function endFlipDrag(e){
   if(!flipDrag || e.pointerId !== flipDrag.id) return;
   var dx = e.clientX - flipDrag.x;
   flipDrag = null;
-  if(Math.abs(dx) > 70) flipDetail(true);
-  else detailGarment.animate(
-    [{transform:detailGarment.style.transform},{transform:"rotateY(0deg)"}],
-    {duration:420, easing:"cubic-bezier(.22,1,.36,1)", fill:"forwards"});
-});
-function flipDetail(fromDrag){
+  if(Math.abs(dx) > 56) flipDetail(dx > 0 ? 1 : -1);
+  else if(Math.abs(dx) > 2) detailGarment.animate(
+    [{transform:detailGarment.style.transform || "perspective(1100px) rotateY(0deg)"},
+     {transform:"perspective(1100px) rotateY(0deg)"}],
+    {duration:460, easing:"cubic-bezier(.22,1.25,.36,1)", fill:"forwards"})
+    .finished.catch(function(){}).then(function(){ detailGarment.style.transform = ""; });
+  else detailGarment.style.transform = "";
+}
+window.addEventListener("pointerup", endFlipDrag);
+window.addEventListener("pointercancel", endFlipDrag);
+function flipDetail(dir){
+  if(flipping || !detailId) return;
+  dir = dir || 1;
   var p = byId[detailId];
-  var current = detailGarment.style.transform || "rotateY(0deg)";
-  var turn = detailGarment.animate([
-    {transform:current},
-    {transform:"rotateY(88deg)", offset:.48},
-    {transform:"rotateY(0deg)"}
-  ], {duration:640, easing:"cubic-bezier(.4,.1,.3,1)", fill:"forwards"});
-  setTimeout(function(){
+  preloadBack(p);
+  if(reducedMotion){
+    showingBack = !showingBack;
+    detailGarment.srcset = showingBack ? backSrcset(p) : prodSrcset(p);
+    detailGarment.src = showingBack ? p.back : p.img;
+    detailGarment.alt = p.name + (showingBack ? ", back view" : " on a hanger");
+    var b0 = document.getElementById("detailFlip");
+    if(b0) b0.textContent = showingBack ? "See the front" : "See the back";
+    detailGarment.style.transform = "";
+    return;
+  }
+  flipping = true;
+  var m = /rotateY\((-?[\d.]+)deg\)/.exec(detailGarment.style.transform || "");
+  var start = m ? parseFloat(m[1]) : 0;
+  if(Math.sign(start) !== dir) start = 0;
+  var outMs = Math.max(150, 340 * (1 - Math.abs(start) / 90));
+  var out = detailGarment.animate([
+    {transform:"perspective(1100px) rotateY(" + start + "deg) scale(1)"},
+    {transform:"perspective(1100px) rotateY(" + (dir * 90) + "deg) scale(.985)"}
+  ], {duration:outMs, easing:"cubic-bezier(.45,.05,.65,.4)", fill:"forwards"});
+  out.finished.catch(function(){}).then(function(){
     showingBack = !showingBack;
     detailGarment.srcset = showingBack ? backSrcset(p) : prodSrcset(p);
     detailGarment.src = showingBack ? p.back : p.img;
     detailGarment.alt = p.name + (showingBack ? ", back view" : " on a hanger");
     var flipBtn = document.getElementById("detailFlip");
     if(flipBtn) flipBtn.textContent = showingBack ? "See the front" : "See the back";
-  }, 300);
-  turn.finished.catch(function(){}).then(function(){ detailGarment.style.transform = ""; });
+    var inn = detailGarment.animate([
+      {transform:"perspective(1100px) rotateY(" + (-dir * 90) + "deg) scale(.985)"},
+      {transform:"perspective(1100px) rotateY(" + (dir * 4) + "deg) scale(1)", offset:.78},
+      {transform:"perspective(1100px) rotateY(0deg) scale(1)"}
+    ], {duration:430, easing:"cubic-bezier(.22,1,.36,1)", fill:"forwards"});
+    return inn.finished.catch(function(){});
+  }).then(function(){
+    flipping = false;
+    detailGarment.style.transform = "";
+    detailGarment.getAnimations().forEach(function(a){ a.cancel(); });
+  });
 }
 
 
