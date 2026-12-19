@@ -541,13 +541,18 @@ var prog=N>1?Math.max(0,Math.min(1,cur/(N-1))):0;
 var focalCx=W*(mobile?0.37+0.15*prog:0.295+0.17*prog);
 var winBack=mobile?2.7:4.02; /* queue pieces visible behind active */
 var tNow=performance.now()/1000;
+var stepExit=mobile?W*0.40:Math.min(360,Math.max(240,W*0.27));
 garEls.forEach(function(el,i){var d=i-cur,ad=Math.abs(d),o=1;
 if(d>winBack)o=Math.max(0,1-(d-winBack)/0.8);
-if(d<-0.45)o=Math.max(0,1-(-d-0.45)/0.55);
+/* Exiting front piece stays fully visible for the first half of the
+   transition while it flips and slides left; only the last stretch,
+   already most of the way off the rail, fades out. It never vanishes
+   in place. */
+if(d<-0.55)o=Math.max(0,1-(-d-0.55)/0.45);
 if(o<=0.01){el.style.visibility='hidden';el.style.pointerEvents='none';return}
-var s=d>=0?1-Math.min(d,4)*0.048:1-d*0.035;
+var s=d>=0?1-Math.min(d,4)*0.048:1+d*0.18;
 var h=frontH*s,w=h*(ASPECT[PRODUCTS[i].id]||0.6);
-var cx=focalCx+d*step*(d<0?1.18:1);
+var cx=focalCx+d*(d<0?stepExit:step);
 if(cx+w/2<-30||cx-w/2>W+30){el.style.visibility='hidden';el.style.pointerEvents='none';return}
 el.style.visibility='visible';el.style.opacity=o.toFixed(3);
 el.style.width=w+'px';el.style.left=(cx-w/2)+'px';
@@ -556,8 +561,14 @@ el.style.zIndex=100-Math.round(ad*10)+(d<0?2:0);
 el.style.pointerEvents=(ad<0.5)?'auto':'none';el.style.cursor=(ad<0.5)?'pointer':'default';
 var vel=garVel[i];
 var sway=Math.max(-2.6,Math.min(2.6,-vel*70))+Math.sin(tNow*0.8+i*1.7)*0.28*(1-Math.min(1,Math.abs(vel)*40));
+/* Continuous 3D flip, proportional to scroll: queued pieces hang
+   slightly turned and straighten as they reach the front; the front
+   piece keeps turning (to ~58deg) as it slides off left. Reverse
+   scroll runs the exact same motion backwards. */
+var ry=d<0?-d*58:-Math.min(d,4)*6;
+var tz=d<0?d*70:-d*30;
 el.style.transformOrigin=(HOOKCX*100)+'% '+(RODF*100)+'%';
-el.style.transform='rotate('+sway.toFixed(2)+'deg)';
+el.style.transform='perspective(1200px) translateZ('+tz.toFixed(1)+'px) rotateY('+ry.toFixed(2)+'deg) rotate('+sway.toFixed(2)+'deg)';
 var pe=garPatch[i];
 if(pe){var pw=(HOOKSPAN[1]-HOOKSPAN[0])*w,ph=5.4,pcx=HOOKCX*w,pcy=h*RODF;
 pe.style.left=(pcx-pw/2)+'px';pe.style.width=pw+'px';pe.style.top=(pcy-ph/2)+'px';pe.style.height=ph+'px';pe.style.transform='none'}});
@@ -583,16 +594,15 @@ document.getElementById('pPrice').textContent=money(p.price);
 document.getElementById('pSub').textContent=p.sub;
 document.getElementById('curNum').textContent=('0'+(idx+1)).slice(-2)}
 var lastIdx=-1;
-function tick(){cur+=(target-cur)*0.13;if(Math.abs(target-cur)<0.001)cur=target;
+function tick(){cur+=(target-cur)*0.2;if(Math.abs(target-cur)<0.001)cur=target;
 for(var gi=0;gi<N;gi++){var gp=garPos[gi];var lag=0.30-Math.min(0.12,Math.abs(gi-cur)*0.03);garPos[gi]=gp+(cur-gp)*lag;if(Math.abs(cur-garPos[gi])<0.0005)garPos[gi]=cur;garVel[gi]=garPos[gi]-gp}
 layoutRack();var i=Math.round(cur);if(i!==lastIdx){lastIdx=i;setInfo(i)}requestAnimationFrame(tick)}
 var rackTallEl=document.getElementById('rackTall'),stageEl=document.getElementById('rack');
 function rackProgress(){var r=rackTallEl.getBoundingClientRect();var total=rackTallEl.offsetHeight-window.innerHeight+60;var done=Math.min(Math.max(60-r.top,0),total);return total>0?done/total:0}
 function inPinZone(){var r=rackTallEl.getBoundingClientRect();return r.top<=61&&r.bottom>=window.innerHeight*0.6}
 /* ===== SCROLL PHYSICS =====
-   The rail is 540vh long, so even a fast scroll travels through the
-   products one step at a time instead of skipping them. Wheel input
-   inside the rail is stepped (one garment per gesture, below). The
+   The rail is 540vh long and scroll-linked continuously, so motion
+   is proportional to scroll position. The
    dangerous moment is RELEASE: trackpad/touch momentum built up on
    the rail used to fling the page straight to the bottom, past every
    middle section. So crossing the rail boundary at high velocity
@@ -619,38 +629,21 @@ window.scrollTo({top:Math.min(y,endY+window.innerHeight*0.25),behavior:'auto'});
 requestAnimationFrame(function(){window.scrollTo({top:dest,behavior:'smooth'});
 setTimeout(function(){braking=false;scrollVel=0},750)});
 return}
-if(snapping||braking)return;clearTimeout(snapTimer);
-snapTimer=setTimeout(function(){if(!inPinZone()||Math.abs(scrollVel)>0.25)return;
-var t=rackProgress()*(N-1),near=Math.round(t);
-if(Math.abs(t-near)>0.04&&near>0&&near<N-1){snapping=true;goTo(near,true);
-setTimeout(function(){snapping=false},650)}},170)},{passive:true});
+/* No idle snap: the rail rests exactly where the scroll rests, even
+   mid-transition, and reverse scroll reverses the flip. Arrows, keys
+   and swipe still step deliberately. */
+},{passive:true});
 function scrollPosFor(i){var total=rackTallEl.offsetHeight-window.innerHeight+60;var docTop=rackTallEl.getBoundingClientRect().top+window.scrollY;return docTop-60+(i/(N-1))*total}
 function goTo(i,smooth){i=Math.max(0,Math.min(N-1,i));target=i;window.scrollTo({top:scrollPosFor(i),behavior:smooth?'smooth':'auto'})}
 document.getElementById('endCapBtn').onclick=function(){document.getElementById('shop').scrollIntoView({behavior:'smooth'})};
 document.getElementById('prevBtn').onclick=function(){goTo(Math.round(target)-1,true)};
 document.getElementById('nextBtn').onclick=function(){goTo(Math.round(target)+1,true)};
-var wheelLock=false,wheelAcc=0,lastStepT=0,releaseBudget=0;
+/* Wheel/touch scroll is native and continuous: the rail position is
+   proportional to scroll position (small scroll = small flip, reverse
+   scroll reverses). No discrete one-gesture stepping. The only wheel
+   intervention is during the fast-release brake settle. */
 window.addEventListener('wheel',function(e){
-if(document.getElementById('detail').classList.contains('open')||document.getElementById('drawer').classList.contains('open'))return;
-if(braking){e.preventDefault();return}
-if(!inPinZone())return;
-var idx=Math.round(target),now=performance.now();
-/* release: momentum tail right after the last step is capped so the
-   page eases into the next section instead of flinging to the bottom.
-   A fresh scroll after a pause is untouched. */
-if((e.deltaY>0&&idx>=N-1)||(e.deltaY<0&&idx<=0)){
-if(now-lastStepT<1100&&releaseBudget>0){e.preventDefault();
-var give=Math.min(Math.abs(e.deltaY),releaseBudget,70);
-releaseBudget-=give;window.scrollBy(0,(e.deltaY>0?1:-1)*give)}
-return}
-e.preventDefault();
-if(wheelLock)return;
-wheelAcc+=e.deltaY;
-if(Math.abs(wheelAcc)<20)return;
-var dir=wheelAcc>0?1:-1;wheelAcc=0;wheelLock=true;lastStepT=now;
-releaseBudget=window.innerHeight*0.55;
-goTo(idx+dir,true);
-setTimeout(function(){wheelLock=false},620);
+if(braking)e.preventDefault();
 },{passive:false});
 window.addEventListener('keydown',function(e){
 if(document.getElementById('detail').classList.contains('open'))return;
