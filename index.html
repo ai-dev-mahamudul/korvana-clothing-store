@@ -92,6 +92,11 @@ header{position:fixed;inset:0 0 auto 0;width:100%;max-width:100vw;height:var(--h
   font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.9;transition:opacity .6s ease;pointer-events:none}
 .rail-sec.detail-open .rail-track{opacity:.13;filter:grayscale(1) blur(1.5px)}
 .rail-sec.detail-open .rail-hint,.rail-sec.detail-open .meta-row{opacity:0}
+/* mobile-only editorial block under the rail (see mobile query);
+   on desktop the foot wrapper vanishes and its children keep their
+   absolute positions exactly as before */
+.rail-foot{display:contents}
+.rail-note{display:none}
 .meta-row{transition:opacity .6s ease}
 
 /* ---------- detail (piece taken down) ---------- */
@@ -512,13 +517,37 @@ footer a:hover{color:var(--red)}
   .icon-btn{font-size:10px;letter-spacing:.12em;padding:0 2px;gap:5px}
   .bagbtn{font-size:10px;letter-spacing:.12em;padding:0 10px;gap:6px}
   .burger{width:44px}
-  .rail-sec{min-height:620px}
+  /* rail section becomes a column: garments, then an editorial block
+     that fills the space below them, then progress + arrows in flow —
+     no dead white space on tall phones */
+  .rail-sec{min-height:620px;display:flex;flex-direction:column}
   .g-item{flex:0 0 47vw}
-  .g-item .g-img{height:47svh}
-  .rail-hint{bottom:40px;right:18px;text-align:right;font-size:8.5px}
-  .rail-progress{bottom:40px;left:18px;transform:none;width:34vw}
-  .rail-arrows{bottom:118px;right:18px}
+  .g-item .g-img{height:44svh}
+  .rail-track{padding-bottom:34px}
+  .rail-note{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;
+    margin:0 18px;border-top:1px solid var(--line);padding-top:16px;
+    transition:opacity .6s ease}
+  .rn-kicker{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:9.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+  .rn-kicker span{color:var(--muted);letter-spacing:.18em}
+  .rn-swap.swap{animation:rnSwap .45s cubic-bezier(.22,1,.36,1)}
+  @keyframes rnSwap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .rn-name{font-size:clamp(23px,3.6svh,30px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 5px}
+  .rn-line{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .rn-line b{color:var(--ink)}
+  .rn-copy{font-size:13.5px;line-height:1.6;color:#4c463d;max-width:350px;margin-top:10px}
+  .rn-scroll{margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;
+    color:var(--ink);text-decoration:none;font-size:9.5px;font-weight:800;
+    letter-spacing:.22em;text-transform:uppercase}
+  .rn-scroll i{font-style:normal;animation:rnBob 1.8s ease-in-out infinite}
+  @keyframes rnBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  .rail-foot{display:flex;align-items:center;gap:18px;
+    padding:4px 18px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .rail-progress{position:static;transform:none;flex:1 1 auto;width:auto}
+  .rail-arrows{position:static}
   .rail-arrows button{width:48px;height:48px}
+  .rail-hint{display:none}
+  .rail-sec.detail-open .rail-note,.rail-sec.detail-open .rail-foot{opacity:0;pointer-events:none}
   .cursor-label{display:none}
   .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card-img-wrap{height:190px}
@@ -607,6 +636,12 @@ footer a:hover{color:var(--red)}
   html.inapp .paper-bag{width:132px}
   html.inapp footer{padding-left:16px;padding-right:16px}
 }
+/* short phone viewports (Messenger webview): keep the rail note compact */
+@media (max-width:900px) and (max-height:700px){
+  .rail-note{padding-top:12px}
+  .rn-copy{display:none}
+  .rn-scroll{min-height:40px}
+}
 /* ---------- curved corners: light modern radius on every box ---------- */
 :root{--r-sm:10px;--r-md:14px;--r-lg:20px}
 .bagcount{border-radius:999px}
@@ -631,6 +666,7 @@ footer a:hover{color:var(--red)}
 .rail-progress,.rail-progress i{border-radius:999px}
 @media (prefers-reduced-motion:reduce){
   .model .bob{animation:none}
+  .rn-swap.swap,.rn-scroll i{animation:none}
   .card.pre{opacity:1}
   .card.in{animation:none}
   .marquee-track{animation:none}
@@ -674,12 +710,25 @@ footer a:hover{color:var(--red)}
   <div class="rail-wrap" id="railWrap">
     <div class="rail-track" id="railTrack"></div>
   </div>
-  <div class="rail-progress" aria-hidden="true"><i id="railProgressBar"></i></div>
-  <div class="rail-arrows">
-    <button id="railPrev" aria-label="Slide rail back">←</button>
-    <button id="railNext" aria-label="Slide rail forward">→</button>
+  <!-- mobile only: fills the space under the garments; name/price follow
+       the piece nearest the centre of the rail as it slides -->
+  <div class="rail-note" id="railNote">
+    <p class="rn-kicker">Now on the rail <span id="rnCount">01 / 12</span></p>
+    <div class="rn-swap" id="rnSwap">
+      <p class="rn-name" id="rnName">Camel Trench Coat</p>
+      <p class="rn-line"><span id="rnFabric">Bonded cotton gabardine</span> · <b id="rnPrice">৳8,450</b></p>
+    </div>
+    <p class="rn-copy">Twelve pieces cut for Dhaka evenings. Drag the rail, tap a piece to take it down.</p>
+    <a class="rn-scroll" href="#modelsSec">Scroll for the looks <i aria-hidden="true">↓</i></a>
   </div>
-  <p class="rail-hint">12 pieces on the rail<br>Drag it · hover a piece · click to take it down</p>
+  <div class="rail-foot">
+    <div class="rail-progress" aria-hidden="true"><i id="railProgressBar"></i></div>
+    <div class="rail-arrows">
+      <button id="railPrev" aria-label="Slide rail back">←</button>
+      <button id="railNext" aria-label="Slide rail forward">→</button>
+    </div>
+    <p class="rail-hint">12 pieces on the rail<br>Drag it · hover a piece · click to take it down</p>
+  </div>
   <div class="cursor-label" id="cursorLabel">Drag ↔</div>
 
   <!-- piece taken down: buying panel -->
@@ -1480,14 +1529,39 @@ var swing = railItems.map(function(el){
   return {el:el, inner:el.querySelector(".g-swing"), angle:0, vel:0, lift:0, liftTo:0, phase:Math.random()*6.28};
 });
 var hoverIdx = -1, railVisible = true, lastScroll = 0, railRaf = null;
+/* mobile rail note: name/price of the piece nearest the rail's centre */
+var rnSwap = document.getElementById("rnSwap"),
+    rnName = document.getElementById("rnName"),
+    rnFabric = document.getElementById("rnFabric"),
+    rnPrice = document.getElementById("rnPrice"),
+    rnCount = document.getElementById("rnCount"),
+    rnIdx = -1, rnGeom = null;
+function updateRailNote(){
+  if(!rnGeom){
+    var w = railItems[0].offsetWidth;
+    rnGeom = {w:w, first:railItems[0].offsetLeft + w / 2, view:railWrap.clientWidth};
+  }
+  var idx = Math.round((railWrap.scrollLeft + rnGeom.view / 2 - rnGeom.first) / rnGeom.w);
+  idx = Math.max(0, Math.min(RAIL_IDS.length - 1, idx));
+  if(idx === rnIdx) return;
+  rnIdx = idx;
+  var p = byId[RAIL_IDS[idx]];
+  rnName.textContent = p.name;
+  rnFabric.textContent = p.fabric;
+  rnPrice.textContent = taka(p.price);
+  rnCount.textContent = (idx + 1 < 10 ? "0" : "") + (idx + 1) + " / " + RAIL_IDS.length;
+  rnSwap.classList.remove("swap");
+  void rnSwap.offsetWidth;
+  rnSwap.classList.add("swap");
+}
 var railMaxCache = null;
 function railMaxScroll(){
   if(railMaxCache === null)
     railMaxCache = Math.max(0, railWrap.scrollWidth - railWrap.clientWidth);
   return railMaxCache;
 }
-window.addEventListener("resize", function(){ railMaxCache = null; });
-window.addEventListener("load", function(){ railMaxCache = null; });
+window.addEventListener("resize", function(){ railMaxCache = null; rnGeom = null; });
+window.addEventListener("load", function(){ railMaxCache = null; rnGeom = null; });
 var railProgressBar = document.getElementById("railProgressBar");
 function railFrame(t){
   railRaf = null;
@@ -1500,6 +1574,7 @@ function railFrame(t){
   }
   var maxS = railMaxScroll();
   railProgressBar.style.transform = "scaleX(" + (maxS ? 0.12 + 0.88 * (railWrap.scrollLeft / maxS) : 1) + ")";
+  updateRailNote();
   var speed = railWrap.scrollLeft - lastScroll; lastScroll = railWrap.scrollLeft;
   var swayTarget = Math.max(-7.5, Math.min(7.5, -speed * 0.55));
   for(var i = 0; i < swing.length; i++){
